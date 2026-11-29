@@ -1,0 +1,21 @@
+{
+  "providers": {
+    "klm-vm-local": {
+      "baseUrl": "http://127.0.0.1:8089/v1",
+      "api": "openai-completions",
+      "apiKey": "local",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false
+      },
+      "models": [
+        {
+          "id": "klm-cli-v11",
+          "name": "KLM-1.6 CLI v11 (Local Q8_0 108MB)",
+          "contextWindow": 32768,
+          "maxTokens": 512
+        }
+      ]
+    }
+  }
+}
