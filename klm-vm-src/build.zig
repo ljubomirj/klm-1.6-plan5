@@ -4,6 +4,7 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
     const cpu_only = b.option(bool, "cpu_only", "Build CPU-only binary without HIP/ROCm or gfx1100 hsaco (default true for mobile/portable release)") orelse true;
+    const pie = b.option(bool, "pie", "Build Position-Independent Executable (required on Android Bionic / MIUI)") orelse cpu_only;
 
     const vm_mod = b.addModule("vm", .{
         .root_source_file = b.path("src/vm.zig"),
@@ -120,6 +121,7 @@ pub fn build(b: *std.Build) void {
         .root_source_file = b.path("src/main.zig"),
         .target = target,
         .optimize = optimize,
+        .pic = if (pie) true else null,
         .link_libc = !cpu_only,
         .imports = &.{
             .{ .name = "vm", .module = vm_mod },
@@ -140,6 +142,7 @@ pub fn build(b: *std.Build) void {
         .name = "klm-vm",
         .root_module = exe_mod,
     });
+    if (pie) exe.pie = true;
     b.installArtifact(exe);
 
     const run_cmd = b.addRunArtifact(exe);

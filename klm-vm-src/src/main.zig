@@ -22,6 +22,10 @@ const http_mod = @import("http_client");
 const princ_mod = @import("principal_store");
 const serve_mod = @import("serve");
 
+/// Force ELF PT_TLS p_align >= 64 bytes so Android ARM64 Bionic (`/system/bin/linker64` MAX_TLS_ALIGNMENT)
+/// accepts static-PIE binaries cleanly without "TLS segment is underaligned" aborts!
+export threadlocal var _bionic_tls_align_64: u8 align(64) = 0;
+
 const DeviceKind = enum { cpu, gpu };
 
 /// Unified CPU / RX 7900 XTX HIP GPU inference engine (zero code duplication across all subcommands!).
@@ -137,6 +141,7 @@ const RuntimeEngine = struct {
 };
 
 pub fn main(init: std.process.Init) !void {
+    std.mem.doNotOptimizeAway(&_bionic_tls_align_64);
     const gpa = init.gpa;
     const arena = init.arena.allocator();
     const io = init.io;

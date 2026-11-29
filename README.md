@@ -93,7 +93,7 @@ On an Android phone running Termux + `pi`/`hermes`, cloud LLM APIs are the prima
 |---|---:|---|
 | `klm-cli-v11-q8.klmq` | `107.6 MB` | Single-file baked `Q8_0` model weights (zero-copy ARM64-aligned safetensors) |
 | `tokenizer.json` | `258 KB` | `KLM-1.6` byte-level BPE tokenizer |
-| `bin/klm-vm-android-arm64` | `2.4 MB` | Prebuilt static `aarch64-linux-musl` CPU binary (runs directly in Android Termux) |
+| `bin/klm-vm-android-arm64` | `2.4 MB` | Prebuilt `aarch64-linux-android` static-PIE CPU binary (`ET_DYN` + `.dynamic` + `PT_TLS` 64B aligned for Android Bionic / MIUI `linker64`) |
 | `bin/klm-vm-linux-x86_64` | `2.7 MB` | Prebuilt static `x86_64-linux-musl` (`x86_64_v3` AVX2+FMA) CPU binary (`90.2 tok/s` 4-thread) |
 | `install-termux.sh` | `2 KB` | One-shot Android Termux download + SHA-256 verification script |
 | `pi-models-snippet.json` | `<1 KB` | Ready-to-merge `~/.pi/agent/models.json` provider config for `pi` |
@@ -193,7 +193,7 @@ zig build -Dcpu_only=true -Doptimize=ReleaseFast -Dcpu=native
 ./zig-out/bin/klm-vm --help
 
 # Or cross-compile a static ARM64 Android binary from any Linux/macOS machine:
-zig build -Dcpu_only=true -Doptimize=ReleaseFast -Dtarget=aarch64-linux-musl
+zig build -Dcpu_only=true -Doptimize=ReleaseFast -Dtarget=aarch64-linux-android
 ```
 
 ---
