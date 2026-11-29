@@ -5,6 +5,7 @@ pub fn build(b: *std.Build) void {
     const optimize = b.standardOptimizeOption(.{});
     const cpu_only = b.option(bool, "cpu_only", "Build CPU-only binary without HIP/ROCm or gfx1100 hsaco (default true for mobile/portable release)") orelse true;
     const pie = b.option(bool, "pie", "Build Position-Independent Executable (required on Android Bionic / MIUI)") orelse cpu_only;
+    const bionic_libc = b.option([]const u8, "bionic_libc", "Path to Android NDK libc.so to force Bionic dynamic PIE linking (PT_INTERP /system/bin/linker64)");
 
     const vm_mod = b.addModule("vm", .{
         .root_source_file = b.path("src/vm.zig"),
@@ -137,6 +138,10 @@ pub fn build(b: *std.Build) void {
             .{ .name = "serve", .module = serve_mod },
         },
     });
+
+    if (bionic_libc) |p| {
+        exe_mod.addObjectFile(.{ .cwd_relative = p });
+    }
 
     const exe = b.addExecutable(.{
         .name = "klm-vm",

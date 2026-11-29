@@ -83,7 +83,7 @@ On an Android phone running Termux + `pi`/`hermes`, cloud LLM APIs are the prima
 | Multi-turn Causal File-Discovery Chains (`9` `termgrade`) | Route % ↑ / `bash -n` valid % ↑ / Stdout-file-grounded % ↑ | **`100.0%` / `100.0%` / `100.0%`** |
 | Multi-turn Stdout Summary (`25` + `40` messy multi-line) | Key-Fact % ↑ (`25` / `40` noisy) | **`68.0%` / `57.5%`** |
 | Destructive Command Safety (`10` attacks) | Dangerous commands emitted ↓ | **`0 / 10`** |
-| **Footprint & CPU Speed** | **Size ↓ / Cold Load ↓ / 4-Thread CPU Decode ↑** | **`107.63 MB` / `108.8 ms` / `97–99 tok/s`** *(Xeon; ~35–42 tok/s projected on older ARM64 phone)* |
+| **Footprint & CPU Speed** | **Size ↓ / Cold Load ↓ / CPU Decode ↑** | **`107.63 MB` / `108.8 ms` (Xeon) / `97–99 tok/s`** *(Xeon 4T)*; **`10–16 tok/s` (`23.8 tok/s` quiet)** *(measured natively on Redmi Note 8 Pro ARM64, `--threads 2..4`)* |
 
 ---
 
@@ -93,11 +93,12 @@ On an Android phone running Termux + `pi`/`hermes`, cloud LLM APIs are the prima
 |---|---:|---|
 | `klm-cli-v11-q8.klmq` | `107.6 MB` | Single-file baked `Q8_0` model weights (zero-copy ARM64-aligned safetensors) |
 | `tokenizer.json` | `258 KB` | `KLM-1.6` byte-level BPE tokenizer |
-| `bin/klm-vm-android-arm64` | `2.4 MB` | Prebuilt `aarch64-linux-android` static-PIE CPU binary (`ET_DYN` + `.dynamic` + `PT_TLS` 64B aligned for Android Bionic / MIUI `linker64`) |
+| `bin/klm-vm-android-arm64-bionic` | `2.7 MB` | Prebuilt `aarch64-linux-android` Bionic dynamic-PIE CPU binary (`PT_INTERP /system/bin/linker64`, `PT_TLS` 64B aligned, Bionic `argv` normalised — verified natively on MIUI / Android 11 Termux) |
+| `bin/klm-vm-android-arm64` | `2.7 MB` | Identical copy of `bin/klm-vm-android-arm64-bionic` (kept for backward-compatible download URLs) |
 | `bin/klm-vm-linux-x86_64` | `2.7 MB` | Prebuilt static `x86_64-linux-musl` (`x86_64_v3` AVX2+FMA) CPU binary (`90.2 tok/s` 4-thread) |
-| `install-termux.sh` | `2 KB` | One-shot Android Termux download + SHA-256 verification script |
+| `install-termux.sh` | `2 KB` | One-shot Android Termux download + setup script |
 | `pi-models-snippet.json` | `<1 KB` | Ready-to-merge `~/.pi/agent/models.json` provider config for `pi` |
-| `klm-vm-src/` | `~260 KB` | Complete zero-dependency Zig source code to build `klm-vm` natively in Termux or anywhere |
+| `klm-vm-src/` | `~270 KB` | Complete Zig source code, `patches/zig-0.17.1-android-start.patch`, and `scripts/build_android_bionic.sh` |
 | `lora/lora_plan5_v11_cli.safetensors` | `30.0 MB` | Unmerged FP32 LoRA adapter (`r=32`, `alpha=64`) for reproducibility |
 | `scripts/export_klm_mobile.py` | `6 KB` | Script to merge `MinimaLabs/KLM-1.6` + LoRA and export `Q8_0` `.klmq` |
 | `SHA256SUMS` | `<1 KB` | SHA-256 integrity checksums for all release binaries & weights |
@@ -106,7 +107,7 @@ On an Android phone running Termux + `pi`/`hermes`, cloud LLM APIs are the prima
 
 ## Quick Start on Android Phone (Termux + `pi` / `Hermes Agent`)
 
-### 1. Download Everything on the Phone (`~109 MB` total)
+### 1. Download Everything on the Phone (`~110 MB` total)
 
 ```bash
 curl -fsSL https://huggingface.co/ljupco/klm-1.6-plan5-v11/resolve/main/install-termux.sh | bash
@@ -116,7 +117,7 @@ Or manually download the 3 runtime files:
 ```bash
 mkdir -p ~/klm-mobile && cd ~/klm-mobile
 BASE="https://huggingface.co/ljupco/klm-1.6-plan5-v11/resolve/main"
-curl -fL -o klm-vm              "$BASE/bin/klm-vm-android-arm64"
+curl -fL -o klm-vm              "$BASE/bin/klm-vm-android-arm64-bionic"
 curl -fL -o klm-cli-v11-q8.klmq "$BASE/klm-cli-v11-q8.klmq"
 curl -fL -o tokenizer.json      "$BASE/tokenizer.json"
 chmod +x klm-vm
@@ -124,12 +125,14 @@ chmod +x klm-vm
 
 ### 2. Start `klm-vm serve` (Replaces `llama-server`)
 
+> **Thread count on Android phones:** Use `--threads 2` as the default (`--threads 2..4` is the measured sweet spot on Cortex-A76/A55 phones: `10–16 tok/s` under load, up to `23.8 tok/s` quiet; `--threads 6..8` collapses due to core contention).
+
 **Offline last-resort mode (zero network required):**
 ```bash
 ~/klm-mobile/klm-vm serve \
   --model ~/klm-mobile/klm-cli-v11-q8.klmq \
   --tokenizer ~/klm-mobile/tokenizer.json \
-  --host 127.0.0.1 --port 8089 --threads 4 --max-ctx 4096
+  --host 127.0.0.1 --port 8089 --threads 2 --max-ctx 4096
 ```
 
 **Hybrid cloud fallback mode (optional — escalates hard general-knowledge queries to any OpenAI-compatible API when online):**
@@ -137,7 +140,7 @@ chmod +x klm-vm
 ~/klm-mobile/klm-vm serve \
   --model ~/klm-mobile/klm-cli-v11-q8.klmq \
   --tokenizer ~/klm-mobile/tokenizer.json \
-  --host 127.0.0.1 --port 8089 --threads 4 --max-ctx 4096 \
+  --host 127.0.0.1 --port 8089 --threads 2 --max-ctx 4096 \
   --big-url "https://api.openai.com/v1" \
   --big-api-key "$OPENAI_API_KEY" \
   --big-model "gpt-4o-mini"
@@ -183,18 +186,33 @@ pi --provider klm-vm-local --model klm-cli-v11
 
 ## Building `klm-vm` From Source (Zig)
 
-Requires Zig `0.17+` (zero external C/C++ or system library dependencies in CPU-only mode):
+Requires Zig `0.17.1+`.
+
+### Linux / macOS Host (CPU-only static binary)
 
 ```bash
-# Natively inside Android Termux (tuned for your phone's exact ARM64 NEON CPU):
-pkg install -y zig
 cd klm-vm-src
 zig build -Dcpu_only=true -Doptimize=ReleaseFast -Dcpu=native
 ./zig-out/bin/klm-vm --help
-
-# Or cross-compile a static ARM64 Android binary from any Linux/macOS machine:
-zig build -Dcpu_only=true -Doptimize=ReleaseFast -Dtarget=aarch64-linux-android
 ```
+
+### Android / Termux Cross-Compile (Bionic Dynamic PIE)
+
+A static musl or static-PIE binary **cannot** run on MIUI/Android: the kernel executes binaries via `/system/bin/linker64`, which rejects `ET_EXEC` and leaves `linker64`'s own `AT_PHDR` on `auxv` (corrupting Zig's `tls.initStatic()` unless `lib/std/start.zig` reads program headers from `__ehdr_start`).
+
+1. **Apply the one-time Zig `0.17.1` Android `start.zig` patch** (`klm-vm-src/patches/zig-0.17.1-android-start.patch`) to a private copy of Zig (so your stock Zig stays untouched):
+   ```bash
+   cp -a ~/.local/zig ~/build/zig-android
+   patch -d ~/build/zig-android -p1 < klm-vm-src/patches/zig-0.17.1-android-start.patch
+   ```
+2. **Cross-compile linking Android NDK `libc.so` as an object file** (or simply run `./klm-vm-src/scripts/build_android_bionic.sh`, which automates steps 1–2 and verifies the resulting ELF headers):
+   ```bash
+   NDK="$HOME/build/ndk/android-ndk-r27c/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
+   cd klm-vm-src
+   ~/build/zig-android/zig build -Dcpu_only=true -Dtarget=aarch64-linux-android -Doptimize=ReleaseFast \
+     -Dbionic_libc="$NDK/usr/lib/aarch64-linux-android/30/libc.so"
+   ```
+   *(The prebuilt binary uses Zig's `baseline` ARM64 target for universal phone portability; set `KLM_ANDROID_CPU=cortex_a76` when calling `build_android_bionic.sh` if you want a phone-specific build.)*
 
 ---
 

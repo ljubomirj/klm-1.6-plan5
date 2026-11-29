@@ -140,12 +140,31 @@ const RuntimeEngine = struct {
     }
 };
 
+/// Android/MIUI: the kernel execs `/system/bin/linker64` as the interpreter, which re-enters
+/// the program with `argv = [argv0_as_invoked, /abs/path/to/exe, real args...]`.
+/// Drop the injected absolute path so `args[1]` is the first real argument again.
+fn normalizeAndroidArgv(arena: std.mem.Allocator, raw_args: []const [:0]const u8) ![]const [:0]const u8 {
+    if (raw_args.len >= 2 and raw_args[1].len > 0 and raw_args[1][0] == '/') {
+        if (std.mem.eql(u8, std.fs.path.basename(raw_args[0]), std.fs.path.basename(raw_args[1]))) {
+            const fixed = try arena.alloc([:0]const u8, raw_args.len - 1);
+            fixed[0] = raw_args[0];
+            @memcpy(fixed[1..], raw_args[2..]);
+            return fixed;
+        }
+    }
+    return raw_args;
+}
+
 pub fn main(init: std.process.Init) !void {
     std.mem.doNotOptimizeAway(&_bionic_tls_align_64);
     const gpa = init.gpa;
     const arena = init.arena.allocator();
     const io = init.io;
-    const args = try init.minimal.args.toSlice(arena);
+    const raw_args = try init.minimal.args.toSlice(arena);
+    if (init.environ_map.get("KLM_ARGV_DEBUG") != null) {
+        for (raw_args, 0..) |a, idx| std.debug.print("RAWARG[{d}]={s}\n", .{ idx, a });
+    }
+    const args = try normalizeAndroidArgv(arena, raw_args);
     const opencode_key = init.environ_map.get("OPENCODE_GO_EQUAL_API_KEY");
     const env_big_key = init.environ_map.get("KLM_BIG_API_KEY") orelse init.environ_map.get("OPENAI_API_KEY");
 
@@ -155,7 +174,7 @@ pub fn main(init: std.process.Init) !void {
     defer out.flush() catch {};
 
     if (args.len < 2) {
-        try out.print("Usage:\n  klm-vm vm-bench\n  klm-vm parity --model <st> --tokens <csv> [--device cpu|gpu] [--gpu-fp32] [--q8] [--threads N]\n  klm-vm triad-parity --model <st> --tokenizer <json> --triad <st> [--engram-nk <st>] [--device cpu|gpu] --prompt <text>\n  klm-vm principal (list | set <key> <value> [display] [aliases_csv]) [--principal-file <json>]\n  klm-vm run --model <st|klmq> --tokenizer <json> [--adapter <st>] [--device cpu|gpu] [--gpu-fp32] [--q8] [--threads N] [--vm-loop] --prompt <text>\n  klm-vm best-of-n --model <st> --tokenizer <json> --adapter <st> [--triad <st>] [--n 16] [--temp 0.7] [--top-p 0.95] [--gpu-fp32] --prompt <text>\n  klm-vm agent --model <st> --tokenizer <json> --adapter <st> --triad <st> [--engram-nk <st>] [--principal-file <json>] --backend strata|opencode|stub [--device cpu|gpu] [--gpu-fp32] [--q8] [--threads N] (--prompt <text> | --batch-file <jsonl>)\n  klm-vm chat --model <st> --tokenizer <json> --adapter <st> --triad <st> [--engram-nk <st>] [--principal-file <json>] --backend strata|opencode|stub [--device cpu|gpu] [--gpu-fp32] [--q8] [--threads N]\n  klm-vm serve --model <klmq|st> --tokenizer <json> [--adapter <st>] [--host 127.0.0.1] [--port 8089] [--threads 4] [--max-ctx 4096] [--q8] [--model-name klm-cli-v9] [--big-url <url>] [--big-api-key <key>] [--big-model <name>]\n", .{});
+        try out.print("Usage:\n  klm-vm vm-bench\n  klm-vm parity --model <st> --tokens <csv> [--device cpu|gpu] [--gpu-fp32] [--q8] [--threads N]\n  klm-vm triad-parity --model <st> --tokenizer <json> --triad <st> [--engram-nk <st>] [--device cpu|gpu] --prompt <text>\n  klm-vm principal (list | set <key> <value> [display] [aliases_csv]) [--principal-file <json>]\n  klm-vm run --model <st|klmq> --tokenizer <json> [--adapter <st>] [--device cpu|gpu] [--gpu-fp32] [--q8] [--threads N] [--vm-loop] --prompt <text>\n  klm-vm best-of-n --model <st> --tokenizer <json> --adapter <st> [--triad <st>] [--n 16] [--temp 0.7] [--top-p 0.95] [--gpu-fp32] --prompt <text>\n  klm-vm agent --model <st> --tokenizer <json> --adapter <st> --triad <st> [--engram-nk <st>] [--principal-file <json>] --backend strata|opencode|stub [--device cpu|gpu] [--gpu-fp32] [--q8] [--threads N] (--prompt <text> | --batch-file <jsonl>)\n  klm-vm chat --model <st> --tokenizer <json> --adapter <st> --triad <st> [--engram-nk <st>] [--principal-file <json>] --backend strata|opencode|stub [--device cpu|gpu] [--gpu-fp32] [--q8] [--threads N]\n  klm-vm serve --model <klmq|st> --tokenizer <json> [--adapter <st>] [--host 127.0.0.1] [--port 8089] [--threads 2] [--max-ctx 4096] [--q8] [--model-name klm-cli-v11] [--big-url <url>] [--big-api-key <key>] [--big-model <name>]\n", .{});
         return;
     }
 
@@ -202,7 +221,7 @@ pub fn main(init: std.process.Init) !void {
     var batch_file: ?[]const u8 = null;
     var serve_host: []const u8 = "127.0.0.1";
     var serve_port: u16 = 8089;
-    var serve_model_name: []const u8 = "klm-cli-v9";
+    var serve_model_name: []const u8 = "klm-cli-v11";
     var big_url: ?[]const u8 = null;
     var big_api_key: ?[]const u8 = env_big_key;
     var big_model: []const u8 = "default";
@@ -358,6 +377,8 @@ pub fn main(init: std.process.Init) !void {
         try runChatRepl(gpa, io, out, model_path, tok_path, ap, tp, engram_nk_path, principal_path orelse "data/principal_store.json", verifier_path, humility_probe_path, humility_thr, orm_min_prob, chat_n, max_big_cycles, backend_kind, opencode_key, rope_mode, device, gpu_fp32, use_q8, n_threads, max_ctx, max_tokens, debug_mode);
     } else if (std.mem.eql(u8, cmd, "serve")) {
         const ctx = if (max_ctx_set) max_ctx else 4096;
+        try out.print("[klm-vm serve] Loading model={s} threads={d} max_ctx={d}...\n", .{ model_path, n_threads, ctx });
+        try out.flush();
         var tokenizer = try tok_mod.Tokenizer.load(gpa, io, tok_path);
         defer tokenizer.deinit();
         var model = try klm_mod.KlmModel.load(gpa, io, model_path, adapter_path, rope_mode, use_q8, n_threads);
@@ -2454,4 +2475,34 @@ fn runOneAgentTurn(
             vm_ok, vm_steps, exec_ms, ans_buf,
         });
     }
+}
+
+test "normalizeAndroidArgv strips bionic injected exe path" {
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
+    const arena = arena_state.allocator();
+
+    const bionic_args = [_][:0]const u8{
+        "./klm-vm",
+        "/data/data/com.termux/files/home/klm-mobile/klm-vm",
+        "serve",
+        "--port",
+        "8089",
+    };
+    const fixed = try normalizeAndroidArgv(arena, &bionic_args);
+    try std.testing.expectEqual(@as(usize, 4), fixed.len);
+    try std.testing.expectEqualStrings("./klm-vm", fixed[0]);
+    try std.testing.expectEqualStrings("serve", fixed[1]);
+    try std.testing.expectEqualStrings("--port", fixed[2]);
+    try std.testing.expectEqualStrings("8089", fixed[3]);
+
+    const normal_args = [_][:0]const u8{ "./klm-vm", "serve", "--port", "8089" };
+    const unchanged = try normalizeAndroidArgv(arena, &normal_args);
+    try std.testing.expectEqual(@as(usize, 4), unchanged.len);
+    try std.testing.expectEqualStrings("serve", unchanged[1]);
+
+    const other_abs = [_][:0]const u8{ "./klm-vm", "/tmp/model.klmq" };
+    const unchanged_abs = try normalizeAndroidArgv(arena, &other_abs);
+    try std.testing.expectEqual(@as(usize, 2), unchanged_abs.len);
+    try std.testing.expectEqualStrings("/tmp/model.klmq", unchanged_abs[1]);
 }
