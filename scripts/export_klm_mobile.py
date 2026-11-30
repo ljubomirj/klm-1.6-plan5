@@ -23,10 +23,13 @@ import torch
 from safetensors.torch import load_file, save_file
 
 
-QUANTIZE_SUFFIXES = (
+FFN_SUFFIXES = (
     ".ffn.gate.weight",
     ".ffn.up.weight",
     ".ffn.down.weight",
+)
+
+MIXER_SUFFIXES = (
     ".mixer.q_proj.weight",
     ".mixer.k_proj.weight",
     ".mixer.v_proj.weight",
@@ -39,6 +42,8 @@ QUANTIZE_SUFFIXES = (
     ".mixer.g_proj.0.weight",
     ".mixer.g_proj.1.weight",
 )
+
+QUANTIZE_SUFFIXES = FFN_SUFFIXES + MIXER_SUFFIXES
 
 ALWAYS_QUANTIZE = (
     "model.embed.weight",
@@ -60,6 +65,25 @@ def quantize_q8_0(w: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
     return q.view(rows, cols).contiguous(), scales.float().contiguous()
 
 
+def quantize_q4_0(w: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """Exact group-32 Q4_0 quantization matching `klm.zig:Q4Matrix` & `llama.cpp` block_q4_0:
+    16 packed u8 bytes per 32 weights (`lo = w[0..15] + 8`, `hi = w[16..31] + 8`) + `f16` scale!
+    """
+    assert w.ndim == 2 and w.shape[1] % 32 == 0, f"Expected 2D with cols%32==0, got {tuple(w.shape)}"
+    wf = w.float().contiguous()
+    rows, cols = wf.shape
+    blocks = wf.view(rows, cols // 32, 32)
+    max_abs = blocks.abs().amax(dim=-1)  # [rows, cols//32]
+    scales_f16 = torch.where(max_abs > 0.0, max_abs / 7.0, torch.zeros_like(max_abs)).to(torch.float16)
+    scales_f32 = scales_f16.float()
+    inv_s = torch.where(scales_f32 > 0.0, 1.0 / scales_f32, torch.zeros_like(scales_f32))
+    q_u8 = torch.round(blocks * inv_s.unsqueeze(-1) + 8.0).clamp(0.0, 15.0).to(torch.uint8)
+    lo = q_u8[:, :, :16]
+    hi = q_u8[:, :, 16:]
+    packed = (lo | (hi << 4)).reshape(rows, cols // 2).contiguous()
+    return packed, scales_f16.contiguous()
+
+
 def verify_safetensors_alignment(path: pathlib.Path) -> None:
     """Assert 8-byte header alignment and natural alignment of every numeric tensor for ARM64 zero-copy."""
     with open(path, "rb") as f:
@@ -76,6 +100,8 @@ def verify_safetensors_alignment(path: pathlib.Path) -> None:
             assert start % 8 == 0, f"I64 tensor {name} offset {start} not 8-byte aligned!"
         elif dt in ("F32", "I32"):
             assert start % 4 == 0, f"{dt} tensor {name} offset {start} not 4-byte aligned!"
+        elif dt == "F16":
+            assert start % 2 == 0, f"F16 tensor {name} offset {start} not 2-byte aligned!"
 
 
 def export_baked_klmq(
@@ -83,7 +109,9 @@ def export_baked_klmq(
     adapter_path: pathlib.Path | None,
     out_path: pathlib.Path,
     scaling: float = 2.0,
+    quant_mode: str = "q8_0",
 ) -> dict[str, object]:
+    assert quant_mode in ("q8_0", "q4_hybrid", "q4_0"), f"Unknown quant_mode: {quant_mode}"
     t0 = time.perf_counter()
     base = load_file(str(base_path), device="cpu")
     adapter = load_file(str(adapter_path), device="cpu") if adapter_path is not None else {}
@@ -91,9 +119,10 @@ def export_baked_klmq(
     out_tensors: dict[str, torch.Tensor] = {}
     n_merged = 0
     n_q8 = 0
+    n_q4 = 0
     max_dequant_err = 0.0
 
-    # 1. Merge LoRA into FP32 weights + quantize eligible 2D matrices to Q8_0
+    # 1. Merge LoRA into FP32 weights + quantize eligible 2D matrices to Q4_0 / Q8_0
     for name, tensor in base.items():
         t = tensor
         # Check for matching LoRA pair (`model.blocks.<i>.<sub_path>.lora_a` / `lora_b`)
@@ -107,8 +136,20 @@ def export_baked_klmq(
                 t = t.float() + scaling * (lb @ la)
                 n_merged += 1
 
-        should_q8 = (name in ALWAYS_QUANTIZE) or any(name.endswith(s) for s in QUANTIZE_SUFFIXES)
-        if should_q8 and t.ndim == 2 and t.shape[1] % 32 == 0:
+        is_ffn = any(name.endswith(s) for s in FFN_SUFFIXES)
+        is_mixer = any(name.endswith(s) for s in MIXER_SUFFIXES)
+        should_q4 = (
+            (quant_mode == "q4_0" and (is_ffn or is_mixer))
+            or (quant_mode == "q4_hybrid" and is_ffn)
+        )
+        should_q8 = (not should_q4) and ((name in ALWAYS_QUANTIZE) or is_ffn or is_mixer)
+
+        if should_q4 and t.ndim == 2 and t.shape[1] % 32 == 0:
+            q, s = quantize_q4_0(t)
+            out_tensors[f"{name}.q4_q"] = q
+            out_tensors[f"{name}.q4_s"] = s
+            n_q4 += 1
+        elif should_q8 and t.ndim == 2 and t.shape[1] % 32 == 0:
             q, s = quantize_q8_0(t)
             out_tensors[f"{name}.q8_q"] = q
             out_tensors[f"{name}.q8_s"] = s
@@ -130,11 +171,9 @@ def export_baked_klmq(
         out_tensors["model.embed.extra_weight"] = ee
         extra_rows = int(ee.shape[0])
 
-    # 3. Guarantee 8-byte alignment of `model.memory.trigram_keys` (I64) and all F32/I32 tensors
-    #    by writing I64 tensors FIRST (Python 3.7+ dict preserves insertion order, and safetensors sorts
-    #    by dtype/size or preserves alignment — verify right after save!).
+    # 3. Guarantee natural alignment (I64 -> F32/I32 -> F16 -> I8/U8) for ARM64 zero-copy!
     ordered: dict[str, torch.Tensor] = {}
-    for dt in (torch.int64, torch.float32, torch.int32, torch.int8):
+    for dt in (torch.int64, torch.float32, torch.int32, torch.float16, torch.int8, torch.uint8):
         for k, v in out_tensors.items():
             if v.dtype == dt:
                 ordered[k] = v
@@ -144,11 +183,12 @@ def export_baked_klmq(
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     metadata = {
-        "format": "klmq_q8_0",
+        "format": f"klmq_{quant_mode}",
         "base_model": base_path.name,
         "adapter": adapter_path.name if adapter_path else "none",
         "lora_merged_layers": str(n_merged),
         "q8_matrices": str(n_q8),
+        "q4_matrices": str(n_q4),
         "extra_vm_rows": str(extra_rows),
     }
     save_file(ordered, str(out_path), metadata=metadata)
@@ -157,9 +197,11 @@ def export_baked_klmq(
     size_mb = out_path.stat().st_size / (1024 * 1024)
     return {
         "out_path": str(out_path),
+        "quant_mode": quant_mode,
         "size_mb": round(size_mb, 2),
         "lora_merged_layers": n_merged,
         "q8_matrices": n_q8,
+        "q4_matrices": n_q4,
         "extra_vm_rows": extra_rows,
         "max_q8_dequant_abs_err": round(max_dequant_err, 6),
         "elapsed_s": round(time.perf_counter() - t0, 2),
@@ -168,11 +210,12 @@ def export_baked_klmq(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Bake KLM-1.6 + LoRA into single-file mobile Q8_0 .klmq")
+    ap = argparse.ArgumentParser(description="Bake KLM-1.6 + LoRA into single-file mobile Q8_0/Q4_0 .klmq")
     ap.add_argument("--base", default="models/KLM-1.6/model.safetensors")
     ap.add_argument("--adapter", default=None, help="LoRA safetensors to merge (optional)")
     ap.add_argument("--out", required=True, help="Output .klmq path")
     ap.add_argument("--scaling", type=float, default=2.0, help="LoRA alpha/rank scaling (default 2.0)")
+    ap.add_argument("--quant", choices=("q8_0", "q4_hybrid", "q4_0"), default="q8_0")
     args = ap.parse_args()
 
     res = export_baked_klmq(
@@ -180,6 +223,7 @@ def main() -> None:
         pathlib.Path(args.adapter) if args.adapter else None,
         pathlib.Path(args.out),
         scaling=args.scaling,
+        quant_mode=args.quant,
     )
     print(json.dumps(res, indent=2), flush=True)
 

@@ -1,0 +1,17 @@
+{
+  "mode": "eval",
+  "model": "artifacts/2026-11-29-klm-plan5-v11-rl/klm-cli-v11-q8.klmq",
+  "total_eval": 100,
+  "pass_at_1": 71,
+  "pass_at_1_pct": 71.0,
+  "avg_shell_calls": 1.26,
+  "by_family": {
+    "archive_fs": "12/15 (80.0%)",
+    "error_recovery": "8/15 (53.3%)",
+    "file_discovery": "19/20 (95.0%)",
+    "git_workflow": "9/15 (60.0%)",
+    "messy_sys_tables": "8/15 (53.3%)",
+    "text_json_ops": "15/20 (75.0%)"
+  },
+  "elapsed_s": 316.9
+}

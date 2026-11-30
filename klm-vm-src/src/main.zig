@@ -108,9 +108,7 @@ const RuntimeEngine = struct {
         if (self.gpu) |*g| {
             return try g.prefill(&self.gpu_cache.?, ids);
         }
-        var logits: []const f32 = &.{};
-        for (ids) |tid| logits = try self.cpu.step(&self.cpu_cache.?, tid);
-        return logits;
+        return try self.cpu.prefill(&self.cpu_cache.?, ids);
     }
 
     fn sense(

@@ -33,6 +33,21 @@ datasets:
 
 # `klm-1.6-plan5-v11` — 99M Mobile CLI Agent (`108 MB` `Q8_0`) for `pi`, `Hermes Agent` & `OpenCode` on Android Termux
 
+## November 30 runtime trial
+
+The candidate runs the existing Q8 weights and both new Q4 variants. On four Xeon threads, Q8 prefill rose from 96.9 to 179.3 tokens/s and decode from 94.8 to 123.6 tokens/s. The candidate still needs timing on the Redmi. The installer uses the phone-tested release.
+
+To try the candidate alongside an existing Termux install:
+
+```bash
+cd ~/klm-mobile
+curl -fL --retry 3 -o klm-vm-candidate https://huggingface.co/ljupco/klm-1.6-plan5-v11/resolve/main/bin/klm-vm-android-arm64-bionic-candidate
+echo 'cc728b0dfde6d510dcbd4eb7ac9cf20c85a64ed2422a6ada10742543f8218b34  klm-vm-candidate' | sha256sum -c - && chmod +x klm-vm-candidate
+```
+
+Start with the existing Q8 model. Optional weights are `klm-cli-v11-q4hybrid.klmq` (79.79 MiB) and `klm-cli-v11-q4.klmq` (58.70 MiB). After replaying eight shell-sensitive cases, the published Q8, candidate Q8, hybrid Q4 and full Q4 passed 74, 73, 63 and 55 of 100 tasks respectively. The updated `klm-vm-src/` builds the candidate. [Measurements, methodology and phone comparison](results/mobile-runtime.md)
+
+
 A **`107.6 MB`** baked `Q8_0` mobile shell-tool specialist built on top of [**MinimaLabs/KLM-1.6**](https://huggingface.co/MinimaLabs/KLM-1.6) (99M-parameter hybrid Gated DeltaNet + GQA + sparse $O(1)$ Engram n-gram memory), paired with a **zero-dependency native Zig inference & OpenAI-compatible HTTP/SSE server (`klm-vm serve`)** designed to run directly on an old CPU-only Android phone under **Termux** as a fast local coding/terminal agent behind [`pi`](https://github.com/earendil-works/pi), [`Hermes Agent`](https://github.com/NousResearch/hermes-agent), or [`OpenCode`](https://opencode.ai).
 
 ---

@@ -7,14 +7,18 @@ const Io = std.Io;
 
 pub const DType = enum {
     f32,
+    f16,
     i8,
+    u8,
     i32,
     i64,
     other,
 
     pub fn fromStr(s: []const u8) DType {
         if (std.mem.eql(u8, s, "F32")) return .f32;
+        if (std.mem.eql(u8, s, "F16")) return .f16;
         if (std.mem.eql(u8, s, "I8")) return .i8;
+        if (std.mem.eql(u8, s, "U8")) return .u8;
         if (std.mem.eql(u8, s, "I32")) return .i32;
         if (std.mem.eql(u8, s, "I64")) return .i64;
         return .other;
@@ -158,6 +162,29 @@ pub const Safetensors = struct {
 
     pub fn getI8Optional(self: *const Safetensors, name: []const u8) ?[]const i8 {
         return self.getI8(name) catch null;
+    }
+
+    pub fn getU8(self: *const Safetensors, name: []const u8) ![]const u8 {
+        const meta = self.tensors.get(name) orelse return error.TensorNotFound;
+        if (meta.dtype != .u8) return error.DTypeMismatch;
+        return self.raw_buf[self.data_offset + meta.data_start .. self.data_offset + meta.data_end];
+    }
+
+    pub fn getU8Optional(self: *const Safetensors, name: []const u8) ?[]const u8 {
+        return self.getU8(name) catch null;
+    }
+
+    pub fn getF16(self: *const Safetensors, name: []const u8) ![]const f16 {
+        const meta = self.tensors.get(name) orelse return error.TensorNotFound;
+        if (meta.dtype != .f16) return error.DTypeMismatch;
+        const bytes = self.raw_buf[self.data_offset + meta.data_start .. self.data_offset + meta.data_end];
+        if (bytes.len % 2 != 0) return error.InvalidTensorSize;
+        const ptr: [*]const f16 = @ptrCast(@alignCast(bytes.ptr));
+        return ptr[0 .. bytes.len / 2];
+    }
+
+    pub fn getF16Optional(self: *const Safetensors, name: []const u8) ?[]const f16 {
+        return self.getF16(name) catch null;
     }
 
     pub fn getI32(self: *const Safetensors, name: []const u8) ![]const i32 {

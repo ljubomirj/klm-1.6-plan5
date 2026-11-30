@@ -386,18 +386,19 @@ pub const PrefixCacheState = struct {
 
         if (can_reuse) {
             reused = self.tokens.items.len;
-            for (ids[reused..]) |tid| {
-                logits = try model.step(cache, tid);
-                try self.tokens.append(gpa, tid);
-                prefilled += 1;
+            const tail = ids[reused..];
+            if (tail.len > 0) {
+                logits = try model.prefill(cache, tail);
+                try self.tokens.appendSlice(gpa, tail);
+                prefilled = tail.len;
             }
         } else {
             cache.reset();
             self.tokens.clearRetainingCapacity();
-            for (ids) |tid| {
-                logits = try model.step(cache, tid);
-                try self.tokens.append(gpa, tid);
-                prefilled += 1;
+            if (ids.len > 0) {
+                logits = try model.prefill(cache, ids);
+                try self.tokens.appendSlice(gpa, ids);
+                prefilled = ids.len;
             }
         }
         self.last_logits_valid = true;
