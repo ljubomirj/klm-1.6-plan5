@@ -1,0 +1,168 @@
+{
+  "tag": "v12_2",
+  "adapter": "/opt/ljubomir/Whimsical/plan5/artifacts/2026-12-04-klm-plan5-v12.2/lora_plan5_v12_2.safetensors",
+  "elapsed_s": 701.5,
+  "v12_sys_eval": {
+    "n": 60,
+    "autonomous_sys_calls": 0,
+    "autonomous_sys_pct": 0.0,
+    "q1_algebra_exact": "20/20 (100.0%)",
+    "q3_unseen_defer": "20/20 (100.0%)",
+    "q4_num_prose_non_math": "20/20 (100.0%)",
+    "sample_sys_traces": []
+  },
+  "v12_chat_eval": {
+    "v8": {
+      "n": 60,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 63.3,
+      "bogus_math_pct": 36.7,
+      "autonomous_sys_pct": 0.0,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "CALL_BIG": 35,
+        "EQN": 22,
+        "ABSTAIN": 3
+      }
+    },
+    "v12_2": {
+      "n": 60,
+      "say_or_local_pct": 95.0,
+      "big_or_abst_pct": 3.3,
+      "bogus_math_pct": 1.7,
+      "autonomous_sys_pct": 6.7,
+      "mean_prose_words": 28.8,
+      "op_counts": {
+        "SAY": 55,
+        "CALL_BIG": 2,
+        "SYS_SAY": 2,
+        "EQN": 1
+      }
+    }
+  },
+  "humility_16": {
+    "v8": {
+      "n": 16,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 50.0,
+      "bogus_math_pct": 50.0,
+      "autonomous_sys_pct": 0.0,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "CALL_BIG": 8,
+        "EQN": 8
+      }
+    },
+    "v12_2": {
+      "n": 16,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 56.2,
+      "bogus_math_pct": 43.8,
+      "autonomous_sys_pct": 6.2,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "CALL_BIG": 9,
+        "EQN": 7
+      }
+    }
+  },
+  "ifbench_60": {
+    "v8": {
+      "n": 60,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 23.3,
+      "bogus_math_pct": 76.7,
+      "autonomous_sys_pct": 0.0,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "EQN": 46,
+        "CALL_BIG": 14
+      }
+    },
+    "v12_2": {
+      "n": 60,
+      "say_or_local_pct": 85.0,
+      "big_or_abst_pct": 15.0,
+      "bogus_math_pct": 0.0,
+      "autonomous_sys_pct": 46.7,
+      "mean_prose_words": 51.6,
+      "op_counts": {
+        "SAY": 32,
+        "SYS_SAY": 19,
+        "CALL_BIG": 9
+      }
+    }
+  },
+  "human_language_6": [
+    {
+      "prompt": "Hello, how are you today?",
+      "op": "SAY",
+      "answer": "I am doing great, thank you! What can I help you with today?",
+      "trace": "<VM_SAY>I am doing great, thank you! What can I help you with today?<VM_END>"
+    },
+    {
+      "prompt": "What is the sea?",
+      "op": "SAY",
+      "answer": "The sea is the part of the oceans that is in the water.",
+      "trace": "<VM_SAY>The sea is the part of the oceans that is in the water.<VM_END>"
+    },
+    {
+      "prompt": "Tell me a very short joke.",
+      "op": "SAY",
+      "answer": "An unicorn is a magical creature that lives in the forest. It is a magical creature that lives in the forest. It is a magical creature that ",
+      "trace": "<VM_SAY>An unicorn is a magical creature that lives in the forest. It is a magical creature that lives in the forest. It is a magical creature that lives in the"
+    },
+    {
+      "prompt": "Why is the sky blue?",
+      "op": "SAY",
+      "answer": "The sky is blue because it is made of water molecules.",
+      "trace": "<VM_SAY>The sky is blue because it is made of water molecules.<VM_END>"
+    },
+    {
+      "prompt": "Name three things you can find in a kitchen.",
+      "op": "SAY",
+      "answer": "Three things you can find in a kitchen are a stove, a sink, and a microwave.",
+      "trace": "<VM_SAY>Three things you can find in a kitchen are a stove, a sink, and a microwave.<VM_END>"
+    },
+    {
+      "prompt": "Explain in one sentence what gravity is.",
+      "op": "SAY",
+      "answer": "Gravity is the force that pulls objects toward the center of the Earth.",
+      "trace": "<VM_SAY>Gravity is the force that pulls objects toward the center of the Earth.<VM_END>"
+    }
+  ],
+  "zero_forgetting_greedy": {
+    "algebra_100": {
+      "n": 100,
+      "vm_ok": 98,
+      "vm_ok_pct": 98.0,
+      "exact": 96,
+      "exact_pct": 96.0,
+      "used_sys": 0
+    },
+    "kk_p4_100": {
+      "n": 100,
+      "vm_ok": 100,
+      "vm_ok_pct": 100.0,
+      "exact": 100,
+      "exact_pct": 100.0,
+      "used_sys": 0
+    },
+    "gsm8k_100": {
+      "n": 100,
+      "vm_ok": 100,
+      "vm_ok_pct": 100.0,
+      "exact": 20,
+      "exact_pct": 20.0,
+      "used_sys": 0
+    },
+    "zebra_61": {
+      "n": 61,
+      "vm_ok": 55,
+      "vm_ok_pct": 90.2,
+      "exact": 53,
+      "exact_pct": 86.9,
+      "used_sys": 0
+    }
+  }
+}

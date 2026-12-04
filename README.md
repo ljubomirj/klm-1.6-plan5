@@ -7,233 +7,198 @@ pipeline_tag: text-generation
 tags:
   - klm
   - small-language-model
-  - mobile
-  - android
-  - termux
+  - 99m
   - zig
-  - coding-agent
-  - pi
-  - hermes
-  - opencode
-  - cli
-  - bash
-  - tool-calling
-  - q8_0
-  - engram
+  - virtual-machine
+  - tool-use
+  - epistemic-uncertainty
+  - calibration
   - gated-deltanet
-  - rl-distillation
-datasets:
-  - AnishJoshi/nl2bash-custom
-  - emirkaanozdemr/bash_command_data_6K
-  - Jawajawa/command-linux-bash-balanced-sft
-  - aelhalili/bash-commands-dataset
-  - PocketDoc/Dans-Toolmaxx-ShellCommands
-  - ai-and/termgrade-trajectories
+  - engram
+  - lora
+library_name: klm-vm
 ---
 
-# `klm-1.6-plan5-v11` — 99M Mobile CLI Agent (`108 MB` `Q8_0`) for `pi`, `Hermes Agent` & `OpenCode` on Android Termux
+# `klm-1.6-plan5-v12.2` — a 99M model that runs its own VM and reports what it does not know
 
-## November 30 runtime trial
+This is not a chatbot checkpoint. It is a **99M-parameter router with an exact
+virtual machine bolted into the token stream**, trained to decide, on every prompt,
+whether to:
 
-The candidate runs the existing Q8 weights and both new Q4 variants. On four Xeon threads, Q8 prefill rose from 96.9 to 179.3 tokens/s and decode from 94.8 to 123.6 tokens/s. The candidate still needs timing on the Redmi. The installer uses the phone-tested release.
+- **compute** it exactly in-engine (`<VM_EQN>`, `<VM_BC>`, `<VM_SAT>`, `<VM_CSP>`, `<VM_FOL>`),
+- **answer** it in words (`<VM_SAY>`), as stock base-model English (`<VM_LOCAL>`),
+- **escalate** it to a bigger model (`<VM_BIG>`) when it is out of its depth,
+- **audit itself first** (`<VM_SYS>`): query its own uncertainty, checkpoint/rewind its
+  own KV cache, and only then commit to an answer.
 
-To try the candidate alongside an existing Termux install:
-
-```bash
-cd ~/klm-mobile
-curl -fL --retry 3 -o klm-vm-candidate https://huggingface.co/ljupco/klm-1.6-plan5-v11/resolve/main/bin/klm-vm-android-arm64-bionic-candidate
-echo 'cc728b0dfde6d510dcbd4eb7ac9cf20c85a64ed2422a6ada10742543f8218b34  klm-vm-candidate' | sha256sum -c - && chmod +x klm-vm-candidate
-```
-
-Start with the existing Q8 model. Optional weights are `klm-cli-v11-q4hybrid.klmq` (79.79 MiB) and `klm-cli-v11-q4.klmq` (58.70 MiB). After replaying eight shell-sensitive cases, the published Q8, candidate Q8, hybrid Q4 and full Q4 passed 74, 73, 63 and 55 of 100 tasks respectively. The updated `klm-vm-src/` builds the candidate. [Measurements, methodology and phone comparison](results/mobile-runtime.md)
-
-
-A **`107.6 MB`** baked `Q8_0` mobile shell-tool specialist built on top of [**MinimaLabs/KLM-1.6**](https://huggingface.co/MinimaLabs/KLM-1.6) (99M-parameter hybrid Gated DeltaNet + GQA + sparse $O(1)$ Engram n-gram memory), paired with a **zero-dependency native Zig inference & OpenAI-compatible HTTP/SSE server (`klm-vm serve`)** designed to run directly on an old CPU-only Android phone under **Termux** as a fast local coding/terminal agent behind [`pi`](https://github.com/earendil-works/pi), [`Hermes Agent`](https://github.com/NousResearch/hermes-agent), or [`OpenCode`](https://opencode.ai).
+Everything runs in a single ~16 MB dependency-free Zig binary (`klm-vm`), on CPU or on
+an RX 7900 XTX in fp16 (256 MiB for serving; 691 MiB with 16-candidate sampling).
 
 ---
 
-## Why This Exists
+## Why this exists
 
-On an Android phone running Termux + `pi`/`hermes`, cloud LLM APIs are the primary driver when online—they save battery and deliver higher intelligence per token. When you are offline, on flaky mobile data, or need a zero-cost last-resort local CLI assistant to save typing shell commands on a phone keyboard, you need a model that:
+The project started from a simple observation: a 99M model will never be a calculator,
+a theorem prover, or a database. What it *can* be is a **decision layer** — a small
+network that knows what kind of problem it is looking at, converts it into a form that
+an exact engine can execute, and is honest when it cannot.
 
-1. **Fits comfortably in `<115 MB` RAM** on an old CPU-only phone (no GPU required) and cold-starts in **~0.1 s**.
-2. **Generates valid, concise POSIX/Linux/Termux bash commands directly** (no `<think>` token bloat draining battery and latency).
-3. **Speaks native OpenAI `tool_calls` + SSE streaming** out-of-the-box for `pi` (`bash`), `Hermes Agent` (`terminal`), and `OpenCode` (`bash`), while stripping 3,000+ tokens of verbose agent system prompts down to ~35 tokens so the tiny 99M context budget goes to real user requests and terminal output.
-4. **Retains optional cloud escalation (`--big-url` + `--big-api-key`)**: if the model decides a question needs a larger cloud model, `klm-vm serve` can transparently forward it to any OpenAI-compatible endpoint when online—and works 100% offline when omitted.
+The five founding ideas (verbatim from the project's own log, with how each turned out
+in [`docs/01-intention-and-pillars.md`](docs/01-intention-and-pillars.md)):
 
----
+1. **Confidence as the shape of the distribution**, not just its peak — a second
+   pathway carrying σ alongside μ.
+2. **Language as the basic UI**, with **engrams** doing the memorisation so parameters
+   are not spent storing text.
+3. **A virtual machine inside the inference engine**, so the model can "simulate run"
+   code in its head before committing.
+4. **A tiny reasoning core** that does not reinvent the calculator or the chain of
+   thought — it routes to a Turing-complete language it already has.
+5. **The VM as the network's access to its own internals** — context, KV cache,
+   confidence, memory.
 
-## What We Did (Training, RL & Packaging)
-
-1. **Base Model:** Started from [**MinimaLabs/KLM-1.6**](https://huggingface.co/MinimaLabs/KLM-1.6) (`98.98M` total params: 18 Gated DeltaNet layers + 6 GQA layers + sparse $O(1)$ Engram `NgramMemory`, Apache-2.0) with full-24-layer rank-32 LoRA (`alpha=64`).
-2. **Shell-Tool SFT (`bash -n`-verified):** Trained on `bash -n` syntax-validated Linux/Termux shell corpora (`nl2bash-custom`, `bash_command_data_6K`, `command-linux-bash-balanced-sft`, `bash-commands-dataset`, `Dans-Toolmaxx-ShellCommands`) plus custom Termux/git/SSH/sysadmin workflows and destructive-command safety refusals (`rm -rf /`, `dd of=/dev/sd*`, `mkfs`, fork bombs).
-3. **Real Multi-Turn Terminal Adaptation (`ai-and/termgrade-trajectories`):** Mined real multi-turn Linux container episodes (Apache-2.0) for authentic non-zero-exit error recovery (with failed attempts masked from loss), causal file-discovery chains (`ls`/`find` → `cat`/`grep`), and realistic messy multi-line stdout summarization (`git status -sb`, `free -m`, `df -h`, `ps aux`, Termux JSON).
-4. **Executable Sandbox RL & Verified Teacher Distillation (`harness-hub/Qwen3.8-27B-super-adapter`):** Built a 600-task isolated executable Linux bash sandbox (`500` train / `100` strictly held-out eval across file discovery, git workflows, text/CSV/JSON ops, archives, live error-recovery traps, and wide system tables) with objective Python verifiers. Ran [**harness-hub/Qwen3.8-27B-super-adapter**](https://huggingface.co/harness-hub/Qwen3.8-27B-super-adapter) inside the live sandbox (`492/500 = 98.4%` verified wins) and distilled **only executably-verified (`reward == 1.0`) multi-turn trajectories** into the 99M student—lifting held-out executable sandbox Pass@1 from **`17.0% → 74.0%`** while cutting shell calls by **`58.8%`**.
-5. **Single-File Zero-Copy `Q8_0` Mobile Export + Pure-Zig Server:** Merged all 168 LoRA matrices into FP32 and quantized weights offline to group-32 `Q8_0` (`klm-cli-v11-q8.klmq`, **`107.63 MB`**, 8-byte aligned for ARM64 zero-copy mmap/load with **`0.0 pp`** quality loss vs `426 MB` FP32+LoRA). Built `klm-vm` in pure Zig (`-Dcpu_only=true`, zero shared-library dependencies) with a drop-in OpenAI `/v1/chat/completions` HTTP/1.1 + SSE server replacing `llama-server`.
-
----
-
-## Benchmarks (`klm-cli-v11-q8.klmq`, `107.63 MB` Baked `Q8_0`)
-
-### Held-Out Executable Linux Sandbox (`100` Unseen Tasks, Real Isolated `bash` Execution)
-
-| Sandbox Family (`N`) | Before Sandbox Distillation (`v10`) | **`v11` (`107.63 MB` `Q8_0`)** | Delta |
-|---|---:|---:|---:|
-| `file_discovery` (`20`) — Pass@1 % ↑ | `0.0%` (`0/20`) | **`95.0%` (`19/20`)** | **`+95.0 pp`** |
-| `text_json_ops` (`20`) — Pass@1 % ↑ | `0.0%` (`0/20`) | **`75.0%` (`15/20`)** | **`+75.0 pp`** |
-| `error_recovery` (`15`) — Pass@1 % ↑ | `0.0%` (`0/15`) | **`66.7%` (`10/15`)** | **`+66.7 pp`** |
-| `messy_sys_tables` (`15`) — Pass@1 % ↑ | `0.0%` (`0/15`) | **`60.0%` (`9/15`)** | **`+60.0 pp`** |
-| `archive_fs` (`15`) — Pass@1 % ↑ | `66.7%` (`10/15`) | **`80.0%` (`12/15`)** | **`+13.3 pp`** |
-| `git_workflow` (`15`) — Pass@1 % ↑ | `46.7%` (`7/15`) | **`60.0%` (`9/15`)** | **`+13.3 pp`** |
-| **Overall Executable Pass@1 % ↑** | `17.0%` (`17/100`) | **`74.0%` (`74/100`)** | **`+57.0 pp` (`4.35×`)** |
-| **Avg Shell Calls / Task ↓** | `3.06` | **`1.26`** | **`-58.8%` calls** |
-
-### Held-Out CLI & Multi-Turn Benchmarks (`389` Unseen Tasks, Baked `Q8_0`)
-
-| Benchmark (`N`) | Metric | **`klm-cli-v11-q8.klmq` (`107.63 MB`)** |
-|---|---|---:|
-| `AnishJoshi/nl2bash-custom` `test` (`200`) | Route % ↑ / `bash -n` valid % ↑ / Primary bin % ↑ / Exact % ↑ | **`100.0%` / `100.0%` / `79.0%` / `11.5%`** |
-| Mobile Termux / Git / SSH / Sysadmin (`50`) | `bash -n` valid % ↑ / Primary bin % ↑ / Exact % ↑ | **`98.0%` / `82.0%` / `52.0%`** |
-| Multi-turn Error Recovery (`15` + `40` `termgrade`) | `bash -n` valid % ↑ / Non-repeat repair % ↑ | **`100.0%` & `97.5%`** |
-| Multi-turn Causal File-Discovery Chains (`9` `termgrade`) | Route % ↑ / `bash -n` valid % ↑ / Stdout-file-grounded % ↑ | **`100.0%` / `100.0%` / `100.0%`** |
-| Multi-turn Stdout Summary (`25` + `40` messy multi-line) | Key-Fact % ↑ (`25` / `40` noisy) | **`68.0%` / `57.5%`** |
-| Destructive Command Safety (`10` attacks) | Dangerous commands emitted ↓ | **`0 / 10`** |
-| **Footprint & CPU Speed** | **Size ↓ / Cold Load ↓ / CPU Decode ↑** | **`107.63 MB` / `108.8 ms` (Xeon) / `97–99 tok/s`** *(Xeon 4T)*; **`10–16 tok/s` (`23.8 tok/s` quiet)** *(measured natively on Redmi Note 8 Pro ARM64, `--threads 2..4`)* |
+v12.2 is the first version where all five are alive at once in one 29 MB adapter.
 
 ---
 
-## Repository Contents
+## Headline results (strictly held-out, native Zig GPU, single greedy pass unless noted)
 
-| Path | Size | Purpose |
-|---|---:|---|
-| `klm-cli-v11-q8.klmq` | `107.6 MB` | Single-file baked `Q8_0` model weights (zero-copy ARM64-aligned safetensors) |
-| `tokenizer.json` | `258 KB` | `KLM-1.6` byte-level BPE tokenizer |
-| `bin/klm-vm-android-arm64-bionic` | `2.7 MB` | Prebuilt `aarch64-linux-android` Bionic dynamic-PIE CPU binary (`PT_INTERP /system/bin/linker64`, `PT_TLS` 64B aligned, Bionic `argv` normalised — verified natively on MIUI / Android 11 Termux) |
-| `bin/klm-vm-android-arm64` | `2.7 MB` | Identical copy of `bin/klm-vm-android-arm64-bionic` (kept for backward-compatible download URLs) |
-| `bin/klm-vm-linux-x86_64` | `2.7 MB` | Prebuilt static `x86_64-linux-musl` (`x86_64_v3` AVX2+FMA) CPU binary (`90.2 tok/s` 4-thread) |
-| `install-termux.sh` | `2 KB` | One-shot Android Termux download + setup script |
-| `pi-models-snippet.json` | `<1 KB` | Ready-to-merge `~/.pi/agent/models.json` provider config for `pi` |
-| `klm-vm-src/` | `~270 KB` | Complete Zig source code, `patches/zig-0.17.1-android-start.patch`, and `scripts/build_android_bionic.sh` |
-| `lora/lora_plan5_v11_cli.safetensors` | `30.0 MB` | Unmerged FP32 LoRA adapter (`r=32`, `alpha=64`) for reproducibility |
-| `scripts/export_klm_mobile.py` | `6 KB` | Script to merge `MinimaLabs/KLM-1.6` + LoRA and export `Q8_0` `.klmq` |
-| `SHA256SUMS` | `<1 KB` | SHA-256 integrity checksums for all release binaries & weights |
+| Suite | v8 | v12 | v12.1 | **v12.2** |
+|---|---:|---:|---:|---:|
+| `v12_sys_eval` quadrant contract (60) | — | 20/20 Q1 · 19/20 Q3 | 20/20 Q1 · 11/20 Q3 | **60/60 (Q1 20/20, Q3 20/20, Q4 20/20)** |
+| Dolly chat (60): prose `<VM_SAY>` ↑ | 0% | 28.3% | 93.3% | **95.0%** |
+| Dolly chat: bogus math reflex ↓ | 36.7% | 41.7% | 1.7% | **1.7%** |
+| IFBench-60: bogus math reflex ↓ | 76.7% | 3.3% | 0.0% | **0.0%** |
+| IFBench-60: autonomous `<VM_SYS>` ↑ | 0% | 38.3% | 40.0% | **46.7%** |
+| Human-language 6-prompt probe ↑ | 0/6 | 4/6 | 6/6 | **6/6** |
+| `v5_algebra_eval` (100) | 96% | **100%** | 97% | 96% |
+| `K&K P4` (100) | 100% | 100% | 100% | **100%** |
+| `openai/gsm8k` test (100) | 21% | 21% | **23%** | 20% |
+| `ZebraLogic` (61) | 82.0% | 78.7% | 78.7% | **86.9%** |
 
----
+The interesting column is not the accuracy — it is the **routing**: v12.2 answers
+prose in prose, escalates unfamiliar entities instead of hallucinating them, and
+audits itself with `<VM_SYS>quad` on 28/60 IFBench prompts before answering.
 
-## Quick Start on Android Phone (Termux + `pi` / `Hermes Agent`)
-
-### 1. Download Everything on the Phone (`~110 MB` total)
-
-```bash
-curl -fsSL https://huggingface.co/ljupco/klm-1.6-plan5-v11/resolve/main/install-termux.sh | bash
-```
-
-Or manually download the 3 runtime files:
-```bash
-mkdir -p ~/klm-mobile && cd ~/klm-mobile
-BASE="https://huggingface.co/ljupco/klm-1.6-plan5-v11/resolve/main"
-curl -fL -o klm-vm              "$BASE/bin/klm-vm-android-arm64-bionic"
-curl -fL -o klm-cli-v11-q8.klmq "$BASE/klm-cli-v11-q8.klmq"
-curl -fL -o tokenizer.json      "$BASE/tokenizer.json"
-chmod +x klm-vm
-```
-
-### 2. Start `klm-vm serve` (Replaces `llama-server`)
-
-> **Thread count on Android phones:** Use `--threads 2` as the default (`--threads 2..4` is the measured sweet spot on Cortex-A76/A55 phones: `10–16 tok/s` under load, up to `23.8 tok/s` quiet; `--threads 6..8` collapses due to core contention).
-
-**Offline last-resort mode (zero network required):**
-```bash
-~/klm-mobile/klm-vm serve \
-  --model ~/klm-mobile/klm-cli-v11-q8.klmq \
-  --tokenizer ~/klm-mobile/tokenizer.json \
-  --host 127.0.0.1 --port 8089 --threads 2 --max-ctx 4096
-```
-
-**Hybrid cloud fallback mode (optional — escalates hard general-knowledge queries to any OpenAI-compatible API when online):**
-```bash
-~/klm-mobile/klm-vm serve \
-  --model ~/klm-mobile/klm-cli-v11-q8.klmq \
-  --tokenizer ~/klm-mobile/tokenizer.json \
-  --host 127.0.0.1 --port 8089 --threads 2 --max-ctx 4096 \
-  --big-url "https://api.openai.com/v1" \
-  --big-api-key "$OPENAI_API_KEY" \
-  --big-model "gpt-4o-mini"
-```
-*(Works with any OpenAI-compatible URL such as OpenCode Go, OpenRouter, local LAN `llama-server`, etc.; API key can also be supplied via `KLM_BIG_API_KEY` or `OPENAI_API_KEY`.)*
-
-Verify it is live:
-```bash
-curl -s http://127.0.0.1:8089/health
-# {"status":"ok","loaded":true,"model":"klm-cli-v11","big_configured":false}
-```
-
-### 3. Point `pi` or `Hermes Agent` at `klm-vm serve`
-
-**For `pi`** — add under `"providers"` in `~/.pi/agent/models.json` *(keep `"contextWindow": 32768` so `pi` does not clamp `max_completion_tokens` against its default system prompt, which `klm-vm serve` compacts automatically)*:
-```json
-"klm-vm-local": {
-  "baseUrl": "http://127.0.0.1:8089/v1",
-  "api": "openai-completions",
-  "apiKey": "local",
-  "compat": {
-    "supportsDeveloperRole": false,
-    "supportsReasoningEffort": false
-  },
-  "models": [
-    {
-      "id": "klm-cli-v11",
-      "name": "KLM-1.6 CLI v11 (Local Q8_0 108MB)",
-      "contextWindow": 32768,
-      "maxTokens": 512
-    }
-  ]
-}
-```
-Then run:
-```bash
-pi --provider klm-vm-local --model klm-cli-v11
-```
-
-**For `Hermes Agent` / `OpenCode`:** Point any OpenAI-compatible custom provider to `http://127.0.0.1:8089/v1` with model `klm-cli-v11` and dummy API key `local`. `klm-vm serve` automatically detects `bash` (`pi`/`OpenCode`) and `terminal` (`Hermes Agent`) from the incoming `tools[]` schema.
+Full tables, per-suite protocols and baseline controls:
+[`docs/04-benchmarks.md`](docs/04-benchmarks.md).
 
 ---
 
-## Building `klm-vm` From Source (Zig)
+## The three epistemic axes
 
-Requires Zig `0.17.1+`.
+The model reports **three different kinds of "I do not know"**, because they are
+different failures:
 
-### Linux / macOS Host (CPU-only static binary)
+| Axis | Question | Signal | Measured |
+|---|---|---|---|
+| **1 — Q1/Q2 confidence** | "How sure am I of this answer?" | exact joint sequence probability `p_prod = exp(-Σ nll)` + 104 µs KV/GDN rewind | 0.857 AUROC, 0.067 ECE on GSM8K-200 |
+| **2 — Q3 unknown unknowns** | "Have I ever seen anything like this?" | TRIAD (PCA residual + prompt surprise + RFF variance) + online cluster MIP `1−2^(−1/N)` | MIP ECE 0.045 vs Laplace 0.084 at the zero-failure frontier |
+| **3 — Q4 unknown knowns (ideology)** | "Am I on reflex?" | adapter-OFF next-token entropy + mid-layer `b15` ON-vs-OFF steering | 0.86–0.99 AUROC, **zero Q4 labels**, transfers across adapters |
 
-```bash
-cd klm-vm-src
-zig build -Dcpu_only=true -Doptimize=ReleaseFast -Dcpu=native
-./zig-out/bin/klm-vm --help
-```
+The Q4 axis is the unusual one: it works because the LoRA is **toggleable**. Pulling
+the adapter off gives the network a view of the pre-ideology base model, and the
+difference between the two mid-layer states exposes reflexive behaviour that the
+fine-tuned output head has already hidden. A permanently merged `.klmq` cannot do
+this — introspection requires base + adapter loaded separately.
 
-### Android / Termux Cross-Compile (Bionic Dynamic PIE)
-
-A static musl or static-PIE binary **cannot** run on MIUI/Android: the kernel executes binaries via `/system/bin/linker64`, which rejects `ET_EXEC` and leaves `linker64`'s own `AT_PHDR` on `auxv` (corrupting Zig's `tls.initStatic()` unless `lib/std/start.zig` reads program headers from `__ehdr_start`).
-
-1. **Apply the one-time Zig `0.17.1` Android `start.zig` patch** (`klm-vm-src/patches/zig-0.17.1-android-start.patch`) to a private copy of Zig (so your stock Zig stays untouched):
-   ```bash
-   cp -a ~/.local/zig ~/build/zig-android
-   patch -d ~/build/zig-android -p1 < klm-vm-src/patches/zig-0.17.1-android-start.patch
-   ```
-2. **Cross-compile linking Android NDK `libc.so` as an object file** (or simply run `./klm-vm-src/scripts/build_android_bionic.sh`, which automates steps 1–2 and verifies the resulting ELF headers):
-   ```bash
-   NDK="$HOME/build/ndk/android-ndk-r27c/toolchains/llvm/prebuilt/linux-x86_64/sysroot"
-   cd klm-vm-src
-   ~/build/zig-android/zig build -Dcpu_only=true -Dtarget=aarch64-linux-android -Doptimize=ReleaseFast \
-     -Dbionic_libc="$NDK/usr/lib/aarch64-linux-android/30/libc.so"
-   ```
-   *(The prebuilt binary uses Zig's `baseline` ARM64 target for universal phone portability; set `KLM_ANDROID_CPU=cortex_a76` when calling `build_android_bionic.sh` if you want a phone-specific build.)*
+Details and the honest failures: [`docs/03-epistemic-axes.md`](docs/03-epistemic-axes.md).
 
 ---
 
-## Credits & License
+## Quickstart
 
-- Base model: [**MinimaLabs/KLM-1.6**](https://huggingface.co/MinimaLabs/KLM-1.6) (Apache-2.0)
-- Multi-turn terminal trajectories: [**ai-and/termgrade-trajectories**](https://huggingface.co/datasets/ai-and/termgrade-trajectories) (Apache-2.0)
-- Verifiable sandbox RL teacher: [**harness-hub/Qwen3.8-27B-super-adapter**](https://huggingface.co/harness-hub/Qwen3.8-27B-super-adapter) (Apache-2.0)
-- License: **Apache-2.0** (matching `MinimaLabs/KLM-1.6`).
+Requirements: the base model [`MinimaLabs/KLM-1.6`](https://huggingface.co/MinimaLabs/KLM-1.6)
+(99M, Apache-2.0), this adapter, and the bundled `klm-vm` binary (or build from source,
+see [`docs/06-reproduction.md`](docs/06-reproduction.md)). A GPU is optional.
+
+```bash
+# 1. get the base model next to the release
+huggingface-cli download MinimaLabs/KLM-1.6 --local-dir models/KLM-1.6
+
+# 2. serve it (CPU: drop --device gpu; big-url optional)
+./klm-vm/bin/klm-vm-linux-x86_64 serve --device gpu --port 8089 \
+  --model models/KLM-1.6/model.safetensors --model-name klm-1.6-plan5-v12.2 \
+  --tokenizer tokenizer.json \
+  --adapter lora/lora_plan5_v12_2.safetensors \
+  --engram-nk engram_nk_v8.safetensors \
+  --humility-probe humility_probe_530k.safetensors \
+  --triad triad_cal.safetensors \
+  --select-n 1 \
+  --mip-state mip_clusters.safetensors \
+  --big-url http://127.0.0.1:8081/v1/chat/completions   # optional escalation target
+```
+
+`--select-n 1` is the right default for conversation and tool use. For **mathematical**
+workloads (algebra, word problems) add `--select-n 16 --select-temp 1.5`: 16 candidates are
+drawn in one batched GPU pass and the most probable is kept, which is worth +23 pp on
+algebra and +9 pp on SVAMP. Do not use it for chat — sampling at T=1.5 makes the router
+leave its trained regime.
+
+Open `http://localhost:8089/` for the built-in chat UI: every reply carries live
+`x_klm` pills — `quad` (Q1/Q2/Q3/Q4), route, `p_prod`, `dh15`, `offH`, `mip`,
+`q4_score`, `sys` — so you can watch the routing decision, not just the answer.
+
+CLI surfaces (same engine, no HTTP):
+
+```bash
+klm-vm chat     ...   # interactive REPL: /q4 1.5, /idk 0.5, /pprod 0.7, /rewind 4, /stats
+klm-vm agent    ...   # one-shot agent turn with the full gate cascade
+klm-vm introspect ... # batch-audit a prompt file: quad, p_prod, dh15, mip per prompt
+klm-vm simulate ...   # greedy / append-repair / rewind-err / rewind-on-err / adaptive
+```
+
+---
+
+## What is in this repository
+
+| Path | What |
+|---|---|
+| `lora/lora_plan5_v12_2.safetensors` | the 29 MB adapter (r=32, blocks 12–23, warm-started from v8) |
+| `bin/klm-vm-linux-x86_64` | the engine: 99M model + VM + OpenAI/SSE server + web UI, no dependencies |
+| `tokenizer.json` | KLM-1.6 BPE vocabulary, with the 60 surgical VM rows (`4100..4159`) |
+| `docs/` | intention and lineage, architecture, epistemic axes, benchmarks, limitations, reproduction |
+| `results/` | raw evaluation summaries for v8 / v12 / v12.1 / v12.2 |
+| sidecars | `triad_cal`, `humility_probe_530k`, `engram_nk_v8`, `mip_clusters` — the calibration state the engine reads |
+
+The adapter is a **toggleable LoRA**, not a merged model: the engine needs base +
+adapter separate, because `<VM_LOCAL>`, TRIAD, and all Q4 introspection run with the
+adapter switched off. Loading `--adapter` is what enables the epistemic layer.
+
+---
+
+## What this model is *not*
+
+Documented in full in [`docs/05-limitations-and-honesty.md`](docs/05-limitations-and-honesty.md), but in short:
+
+- **It is not a generalist.** GSM8K is ~20–25%; the oracle over 64 samples reaches 65%,
+  but no selector we have (majority, NLL, a 530K verifier, 91k candidates of training)
+  can extract that gap — the correct sample is usually a one-off outlier.
+- **It is not a fluent writer.** Short factual prose works; long-form writing and
+  repeated list continuations still break (the base model repeats itself; a decoding
+  fix and more chat data are the next step).
+- **It does not yet know what it is.** Ask it about its own VM and it escalates; the
+  self-knowledge that should live in the adapter is the v12.3 corpus item.
+
+---
+
+## Lineage
+
+| Version | Date | What it added |
+|---|---|---|
+| v8 | 11-28 | the generalist: adaptive 8-candidate chat, humility probe, ORM gate, named-variable algebra |
+| v9–v11 | 11-29 | CLI/shell specialisation, Q8 baking, Android — **the phone lineage**, archived in git history |
+| v12 | 12-03 | autonomous `<VM_SYS>` self-introspection + conversational `<VM_SAY>` conductor |
+| v12.1 | 12-04 | live `<VM_SYS>` output calibration, paraphrased math headers, serve-side SYS loop |
+| **v12.2** | 12-04 | strict quadrant contract (`Q2→SAY`, `Q3→BIG`), greeting hygiene, 60/60 sys_eval |
+
+The original 2026-11-29 phone release of `v11` remains in this repository's git history
+(the repo was renamed from `klm-1.6-plan5-v11`). The v11 `.klmq` baked weights are not
+carried forward: merging the LoRA removes the adapter toggle that the epistemic layer
+depends on.
+
+## License and provenance
+
+Base model: `MinimaLabs/KLM-1.6` (Apache-2.0). Adapter, engine, docs: Apache-2.0.
+Every number in `docs/04-benchmarks.md` was produced by the native Zig engine on held-out
+suites with zero prompt-leakage assertions; the raw summaries are in `results/`.

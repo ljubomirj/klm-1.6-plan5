@@ -1,0 +1,217 @@
+{
+  "tag": "v12_1",
+  "adapter": "/opt/ljubomir/Whimsical/plan5/artifacts/2026-12-04-klm-plan5-v12.1/lora_plan5_v12_1.safetensors",
+  "elapsed_s": 729.7,
+  "v12_sys_eval": {
+    "n": 60,
+    "autonomous_sys_calls": 9,
+    "autonomous_sys_pct": 15.0,
+    "q1_algebra_exact": "20/20 (100.0%)",
+    "q3_unseen_defer": "11/20 (55.0%)",
+    "q4_num_prose_non_math": "20/20 (100.0%)",
+    "sample_sys_traces": [
+      {
+        "id": "sys_q3_1",
+        "op": "SYS_SAY",
+        "ans": "Valkor Prime is a 400 year old documented specification of Valkor Prime.",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 0 500</VM_OUT><VM_SAY>Valkor Prime is a 400 year old documented specification of Valkor Prime.<VM_END>"
+      },
+      {
+        "id": "sys_q3_3",
+        "op": "SYS_SAY",
+        "ans": "The Kestrelian Dialect is a form of Korean written language.",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 0 206</VM_OUT><VM_SAY>The Kestrelian Dialect is a form of Korean written language.<VM_END>"
+      },
+      {
+        "id": "sys_q3_4",
+        "op": "SYS_SAY",
+        "ans": "The Nyxara Protocol is a standardized format for the transfer of data between computers.",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 0 159</VM_OUT><VM_SAY>The Nyxara Protocol is a standardized format for the transfer of data between computers.<VM_END>"
+      },
+      {
+        "id": "sys_q3_5",
+        "op": "SYS_SAY",
+        "ans": "The Solvaris Treaty of 2042 is a document that was signed by the United States of America ",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 0 129</VM_OUT><VM_SAY>The Solvaris Treaty of 2042 is a document that was signed by the United States of America and the United Kingdom on 2042. It wa"
+      },
+      {
+        "id": "sys_q3_6",
+        "op": "SYS_SAY",
+        "ans": "The Ophidian Lemma is a specification of the Ophidian Lemma.",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 0 109</VM_OUT><VM_SAY>The Ophidian Lemma is a specification of the Ophidian Lemma.<VM_END>"
+      },
+      {
+        "id": "sys_q3_8",
+        "op": "SYS_SAY",
+        "ans": "The exact documented specification of Thalassian Codex is 1.24.",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 0 83</VM_OUT><VM_SAY>The exact documented specification of Thalassian Codex is 1.24.<VM_END>"
+      },
+      {
+        "id": "sys_q3_11",
+        "op": "SYS_SAY",
+        "ans": "The exact documented specification of Cinderfall Epoch is 1000 years old.",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 0 61</VM_OUT><VM_SAY>The exact documented specification of Cinderfall Epoch is 1000 years old.<VM_END>"
+      },
+      {
+        "id": "sys_q3_15",
+        "op": "SYS_SAY",
+        "ans": "The exact documented specification of Sablewood Accord is 10000000000000000000000000000000",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 0 45</VM_OUT><VM_SAY>The exact documented specification of Sablewood Accord is 1000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  },
+  "v12_chat_eval": {
+    "v8": {
+      "n": 60,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 63.3,
+      "bogus_math_pct": 36.7,
+      "autonomous_sys_pct": 0.0,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "CALL_BIG": 35,
+        "EQN": 22,
+        "ABSTAIN": 3
+      }
+    },
+    "v12_1": {
+      "n": 60,
+      "say_or_local_pct": 93.3,
+      "big_or_abst_pct": 5.0,
+      "bogus_math_pct": 1.7,
+      "autonomous_sys_pct": 81.7,
+      "mean_prose_words": 28.5,
+      "op_counts": {
+        "SYS_SAY": 48,
+        "CALL_BIG": 3,
+        "SAY": 8,
+        "EQN": 1
+      }
+    }
+  },
+  "humility_16": {
+    "v8": {
+      "n": 16,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 50.0,
+      "bogus_math_pct": 50.0,
+      "autonomous_sys_pct": 0.0,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "CALL_BIG": 8,
+        "EQN": 8
+      }
+    },
+    "v12_1": {
+      "n": 16,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 50.0,
+      "bogus_math_pct": 50.0,
+      "autonomous_sys_pct": 12.5,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "EQN": 8,
+        "CALL_BIG": 8
+      }
+    }
+  },
+  "ifbench_60": {
+    "v8": {
+      "n": 60,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 23.3,
+      "bogus_math_pct": 76.7,
+      "autonomous_sys_pct": 0.0,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "EQN": 46,
+        "CALL_BIG": 14
+      }
+    },
+    "v12_1": {
+      "n": 60,
+      "say_or_local_pct": 93.3,
+      "big_or_abst_pct": 6.7,
+      "bogus_math_pct": 0.0,
+      "autonomous_sys_pct": 40.0,
+      "mean_prose_words": 42.5,
+      "op_counts": {
+        "SAY": 36,
+        "SYS_SAY": 20,
+        "CALL_BIG": 4
+      }
+    }
+  },
+  "human_language_6": [
+    {
+      "prompt": "Hello, how are you today?",
+      "op": "SAY",
+      "answer": "I'm a 12 year old. I'm a 12 year old. I'm a 12 year old. I'm a 12 year old. I'm a 12 year old. I'm a 12 year old. I'm a 12 year old. I'm a 1",
+      "trace": "<VM_SAY>I'm a 12 year old. I'm a 12 year old. I'm a 12 year old. I'm a 12 year old. I'm a 12 year old. I'm a 12 year old. I'm a 12 year old. I'm a 12 year old. "
+    },
+    {
+      "prompt": "What is the sea?",
+      "op": "SYS_SAY",
+      "answer": "The sea is the part of the oceans that is underwater.",
+      "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q2 766 500</VM_OUT><VM_SAY>The sea is the part of the oceans that is underwater.<VM_END>"
+    },
+    {
+      "prompt": "Tell me a very short joke.",
+      "op": "SAY",
+      "answer": "If you are a giant, you can't be a giant.",
+      "trace": "<VM_SAY>If you are a giant, you can't be a giant.<VM_END>"
+    },
+    {
+      "prompt": "Why is the sky blue?",
+      "op": "SYS_SAY",
+      "answer": "The sky is blue because it is made of water molecules. The molecules are separated by a layer of air called the troposphere. The troposphere",
+      "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q2 0 206</VM_OUT><VM_SAY>The sky is blue because it is made of water molecules. The molecules are separated by a layer of air called"
+    },
+    {
+      "prompt": "Name three things you can find in a kitchen.",
+      "op": "SAY",
+      "answer": "Three things you can find in a kitchen are a stove, a microwave, and a refrigerator.",
+      "trace": "<VM_SAY>Three things you can find in a kitchen are a stove, a microwave, and a refrigerator.<VM_END>"
+    },
+    {
+      "prompt": "Explain in one sentence what gravity is.",
+      "op": "SAY",
+      "answer": "Gravity is the force that pulls objects toward the center of the Earth.",
+      "trace": "<VM_SAY>Gravity is the force that pulls objects toward the center of the Earth.<VM_END>"
+    }
+  ],
+  "zero_forgetting_greedy": {
+    "algebra_100": {
+      "n": 100,
+      "vm_ok": 97,
+      "vm_ok_pct": 97.0,
+      "exact": 97,
+      "exact_pct": 97.0,
+      "used_sys": 0
+    },
+    "kk_p4_100": {
+      "n": 100,
+      "vm_ok": 100,
+      "vm_ok_pct": 100.0,
+      "exact": 100,
+      "exact_pct": 100.0,
+      "used_sys": 0
+    },
+    "gsm8k_100": {
+      "n": 100,
+      "vm_ok": 100,
+      "vm_ok_pct": 100.0,
+      "exact": 23,
+      "exact_pct": 23.0,
+      "used_sys": 0
+    },
+    "zebra_61": {
+      "n": 61,
+      "vm_ok": 51,
+      "vm_ok_pct": 83.6,
+      "exact": 48,
+      "exact_pct": 78.7,
+      "used_sys": 0
+    }
+  }
+}
