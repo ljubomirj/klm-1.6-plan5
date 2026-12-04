@@ -16,7 +16,7 @@ prompt ──► KLM-1.6 (99M) ──► one route token ──► Zig engine �
   blocks, one sparse Engram n-gram memory (125k bigrams + 38k trigrams × 32 dims).
   Apache-2.0, base-only.
 - **Adapter**: rank-32 LoRA over blocks 12–23 (29 MB in fp32), warm-started from v8 and
-  trained for one epoch on 68,721 zero-leakage v12.2 rows (loss 0.4468, 3.51M target
+  trained for one epoch on 71,435 zero-leakage v12.4 rows (loss 0.4462, 3.62M target
   tokens, 14.54 GiB peak VRAM, `0.00e+00` pre/post adapter-OFF parity).
 - **Engine**: `klm-vm`, a single Zig binary with no runtime dependencies. CPU (AVX2,
   `--threads`) or RX 7900 XTX via HIP (`--device gpu`, fp16 by default, `--gpu-fp32`
@@ -87,7 +87,7 @@ work, because the model kept reproducing its own typos from the polluted context
 1. **Pass 1** (adapter OFF): TRIAD telemetry, adapter-OFF entropy, `N_k`, cluster MIP.
 2. **Pass 2** (adapter ON): the model emits one route token, optionally after a bounded
    (≤4) autonomous `<VM_SYS>` loop whose results are injected into the live cache.
-3. **Gates**: Q4 ideology veto (`--q4-thr`), humility veto (`--humility-probe`), IDK
+3. **Gates**: prose guards on `<VM_LOCAL>`/`<VM_SAY>` (4-gram no-repeat, slot masking, list-spill trim), Q4 ideology veto (`--q4-thr`), humility veto (`--humility-probe`), IDK
    (`--pprod-min` / `--idk-thr`), local rewinds, then dispatch.
 4. **Dispatch** to the coprocessor; on failure a clean `DISPATCH_FAIL` (never a raw
    program dump), then escalation via `--big-url` or an honest abstention.

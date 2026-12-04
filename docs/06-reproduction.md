@@ -5,7 +5,7 @@
 | Piece | Where |
 |---|---|
 | base model | [`MinimaLabs/KLM-1.6`](https://huggingface.co/MinimaLabs/KLM-1.6) (99M, Apache-2.0) |
-| adapter | `lora/lora_plan5_v12_2.safetensors` (this repo, 29 MB) |
+| adapter | `lora/lora_plan5_v12_4.safetensors` (this repo, 29 MB) |
 | engine | `bin/klm-vm-linux-x86_64` (this repo) or build from source |
 | calibration sidecars | `triad_cal.safetensors`, `humility_probe_530k.safetensors`, `engram_nk_v8.safetensors`, `mip_clusters.safetensors` |
 
@@ -16,9 +16,9 @@ on an RX 7900 XTX (gfx1100, ROCm 7.x) in fp16.
 
 ```bash
 ./bin/klm-vm-linux-x86_64 serve --device gpu --port 8089 \
-  --model models/KLM-1.6/model.safetensors --model-name klm-1.6-plan5-v12.2 \
+  --model models/KLM-1.6/model.safetensors --model-name klm-1.6-plan5-v12.4 \
   --tokenizer tokenizer.json \
-  --adapter lora/lora_plan5_v12_2.safetensors \
+  --adapter lora/lora_plan5_v12_4.safetensors \
   --triad triad_cal.safetensors \
   --engram-nk engram_nk_v8.safetensors \
   --humility-probe humility_probe_530k.safetensors \

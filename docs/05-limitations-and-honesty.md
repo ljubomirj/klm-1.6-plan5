@@ -3,23 +3,20 @@
 This file exists so the model card cannot oversell. Each item is a measured failure, not
 a caveat.
 
-## 1. Long-form prose and repeated lists still break
+## 1. Long-form prose is still weak (lists are fixed)
 
-Short factual prose is good ("Gravity is the force that pulls objects toward the Earth").
-But `<VM_LOCAL>` (stock base model, adapter off) asked *"The capital of Paris is"* emits
-a numbered list — `1. Paris, 2. Paris, …` — until the token clamp. Two causes: the base
-model's completion prior, and the absence of any repetition control in the local decode
-path. It is a decoding hygiene bug, not a calibration bug, and it is the first item on the
-next-version list (no-repeat n-gram + a list-repeat stop rule + a few hundred factual
-`<VM_SAY>` rows).
+v12.4 closes the numbered-list failure: `<VM_LOCAL>` now gets the raw prompt without a
+`[TEL …]` wrapper, gets a 4-gram no-repeat guard and masked VM slots, and its output is
+trimmed before any list spill. Out of sample: 9/10 factual completions answer in one
+sentence, 0/10 emit numbered lists. Long-form writing remains outside a 99M model.
 
-## 2. It does not know what it is (yet)
+## 2. It knows what it is — about 60% of the time
 
-Ask the model about its own VM and it classifies the question as Q3 (novel text),
-escalates to `<VM_BIG>`, and the big model — which has never heard of plan5 — confidently
-denies having a VM. Fixing it needs capability facts trained into the adapter (pillar 6
-in [`01-intention-and-pillars.md`](01-intention-and-pillars.md)), plus a short system
-preamble on every escalation so a big model answers in the right frame.
+v12.4 answers 12/20 self-knowledge questions exactly out of sample (13/20 strict), up from
+1/20, and escalations now carry a system preamble so a big model answers about this system
+instead of denying it. The remaining 7 misses are the real ceiling of stuffing facts into a
+1-epoch 99M LoRA; the architectural answer is dynamic self-facts through `<VM_SYS>`/Principal
+store rather than more memorisation.
 
 ## 3. The oracle gap is not harvestable by a reranker
 

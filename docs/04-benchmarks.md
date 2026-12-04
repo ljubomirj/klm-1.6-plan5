@@ -113,3 +113,5 @@ candidates reached 0.868 AUROC and still selected worse than majority (22% vs 23
 Conclusion: the extra samples contain luck, not preference. The shipped default is
 `--select-n 16 --select-temp 1.5` with NLL selection (26% vs 23% on GSM8K), which is the
 best measured free selector — see [`05-limitations-and-honesty.md`](05-limitations-and-honesty.md).
+
+See [`07-release-notes-v12.4.md`](07-release-notes-v12.4.md) for the v12.4 audit of v12.3, the leak-free probe numbers, and the corpus telemetry-balance fix.
