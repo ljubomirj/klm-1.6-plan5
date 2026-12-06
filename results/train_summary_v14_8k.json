@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-06T20:39:06.896156+00:00",
+  "model": "klm-1.6-plan5-v14-8k",
+  "rope_mode": "yarn_8k",
+  "init_adapter": "artifacts/2026-12-06-klm-plan5-v14-think-wasm/lora_plan5_v14_think_wasm.safetensors",
+  "n_long": 1000,
+  "n_replay": 2000,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.10379,
+      "elapsed_s": 587.8
+    }
+  ],
+  "adapter_off_max_logit_diff": 0.0,
+  "adapter_path": "/opt/ljubomir/Whimsical/plan5/artifacts/2026-12-06-klm-plan5-v14-8k/lora_plan5_v14_8k.safetensors",
+  "elapsed_s": 601.9
+}
