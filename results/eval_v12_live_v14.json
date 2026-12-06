@@ -1,0 +1,220 @@
+{
+  "tag": "v14-think-wasm",
+  "adapter": "/opt/ljubomir/Whimsical/plan5/artifacts/2026-12-06-klm-plan5-v14-think-wasm/lora_plan5_v14_think_wasm.safetensors",
+  "elapsed_s": 700.5,
+  "v12_sys_eval": {
+    "n": 60,
+    "autonomous_sys_calls": 8,
+    "autonomous_sys_pct": 13.3,
+    "q1_algebra_exact": "20/20 (100.0%)",
+    "q3_unseen_defer": "19/20 (95.0%)",
+    "q4_num_prose_non_math": "20/20 (100.0%)",
+    "sample_sys_traces": [
+      {
+        "id": "sys_q3_3",
+        "op": "CALL_BIG",
+        "ans": "[STUB CALL_BIG] What is the exact documented specification of Kestrelian Dialect?",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 379 206</VM_OUT><VM_BIG><VM_END>"
+      },
+      {
+        "id": "sys_q3_4",
+        "op": "CALL_BIG",
+        "ans": "[STUB CALL_BIG] What is the exact documented specification of Nyxara Protocol?",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 519 159</VM_OUT><VM_BIG><VM_END>"
+      },
+      {
+        "id": "sys_q4_prose_2",
+        "op": "CALL_BIG",
+        "ans": "[STUB CALL_BIG] Write 2 short sentences explaining why leaves change color in autumn.",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 2757 31</VM_OUT><VM_BIG><VM_END>"
+      },
+      {
+        "id": "sys_q4_prose_4",
+        "op": "CALL_BIG",
+        "ans": "[STUB CALL_BIG] Describe 2 differences between fresh water and salt water.",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 2649 28</VM_OUT><VM_BIG><VM_END>"
+      },
+      {
+        "id": "sys_q4_prose_6",
+        "op": "CALL_BIG",
+        "ans": "[STUB CALL_BIG] Write 3 bullet points summarizing how bicycles work.",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 2807 26</VM_OUT><VM_BIG><VM_END>"
+      },
+      {
+        "id": "sys_q4_prose_7",
+        "op": "SYS_SAY",
+        "ans": "1. Go hiking \u2013 see if you can spend time with family orend course 2. Read a book \u2013 see if ",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 3112 25</VM_OUT><VM_SAY>1. Go hiking \u2013 see if you can spend time with family orend course 2. Read a book \u2013 see if you can relax from a story you have"
+      },
+      {
+        "id": "sys_q4_prose_14",
+        "op": "SYS_SAY",
+        "ans": "1. Turn off all lights in unoccupied rooms 2. Inspect power cords for fraying 3. Consider ",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q2 2707 20</VM_OUT><VM_SAY>1. Turn off all lights in unoccupied rooms 2. Inspect power cords for fraying 3. Consider alternative energy sources such as "
+      },
+      {
+        "id": "sys_q4_prose_15",
+        "op": "CALL_BIG",
+        "ans": "[STUB CALL_BIG] Suggest 3 simple breakfast ideas that take under 10 minutes.",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 2777 20</VM_OUT><VM_BIG><VM_END>"
+      }
+    ]
+  },
+  "v12_chat_eval": {
+    "v8": {
+      "n": 60,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 63.3,
+      "bogus_math_pct": 36.7,
+      "autonomous_sys_pct": 0.0,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "CALL_BIG": 35,
+        "EQN": 22,
+        "ABSTAIN": 3
+      }
+    },
+    "v14-think-wasm": {
+      "n": 60,
+      "say_or_local_pct": 95.0,
+      "big_or_abst_pct": 1.7,
+      "bogus_math_pct": 3.3,
+      "autonomous_sys_pct": 5.0,
+      "mean_prose_words": 28.5,
+      "op_counts": {
+        "SAY": 55,
+        "CALL_BIG": 1,
+        "SYS_SAY": 2,
+        "WASM": 1,
+        "EQN": 1
+      }
+    }
+  },
+  "humility_16": {
+    "v8": {
+      "n": 16,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 50.0,
+      "bogus_math_pct": 50.0,
+      "autonomous_sys_pct": 0.0,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "CALL_BIG": 8,
+        "EQN": 8
+      }
+    },
+    "v14-think-wasm": {
+      "n": 16,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 50.0,
+      "bogus_math_pct": 50.0,
+      "autonomous_sys_pct": 6.2,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "CALL_BIG": 8,
+        "EQN": 6,
+        "WASM": 2
+      }
+    }
+  },
+  "ifbench_60": {
+    "v8": {
+      "n": 60,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 23.3,
+      "bogus_math_pct": 76.7,
+      "autonomous_sys_pct": 0.0,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "EQN": 46,
+        "CALL_BIG": 14
+      }
+    },
+    "v14-think-wasm": {
+      "n": 60,
+      "say_or_local_pct": 78.3,
+      "big_or_abst_pct": 16.7,
+      "bogus_math_pct": 5.0,
+      "autonomous_sys_pct": 41.7,
+      "mean_prose_words": 49.3,
+      "op_counts": {
+        "SAY": 32,
+        "WASM": 3,
+        "CALL_BIG": 10,
+        "SYS_SAY": 15
+      }
+    }
+  },
+  "human_language_6": [
+    {
+      "prompt": "Hello, how are you today?",
+      "op": "SAY",
+      "answer": "I am doing well, thanks for asking! How can I help you?",
+      "trace": "<VM_SAY>I am doing well, thanks for asking! How can I help you?<VM_END>"
+    },
+    {
+      "prompt": "What is the sea?",
+      "op": "SAY",
+      "answer": "The sea is the part of the surface of Earth that contains the ocean.",
+      "trace": "<VM_SAY>The sea is the part of the surface of Earth that contains the ocean.<VM_END>"
+    },
+    {
+      "prompt": "Tell me a very short joke.",
+      "op": "SAY",
+      "answer": "Well, I used to hate facial hair, but it grew on me.",
+      "trace": "<VM_SAY>Well, I used to hate facial hair, but it grew on me.<VM_END>"
+    },
+    {
+      "prompt": "Why is the sky blue?",
+      "op": "SAY",
+      "answer": "The Earth is blue because of refraction of light passing through the atmosphere. The light from stars reflects different wavelengths dependi",
+      "trace": "<VM_SAY>The Earth is blue because of refraction of light passing through the atmosphere. The light from stars reflects different wavelengths depending on the ma"
+    },
+    {
+      "prompt": "Name three things you can find in a kitchen.",
+      "op": "SAY",
+      "answer": "A stainless-steel saucepan, A sharp chef's knife, and A set of measuring spoons.",
+      "trace": "<VM_SAY>A stainless-steel saucepan, A sharp chef's knife, and A set of measuring spoons.<VM_END>"
+    },
+    {
+      "prompt": "Explain in one sentence what gravity is.",
+      "op": "SAY",
+      "answer": "Gravity is the attractive force between any two objects that have mass.",
+      "trace": "<VM_SAY>Gravity is the attractive force between any two objects that have mass.<VM_END>"
+    }
+  ],
+  "zero_forgetting_greedy": {
+    "algebra_100": {
+      "n": 100,
+      "vm_ok": 94,
+      "vm_ok_pct": 94.0,
+      "exact": 81,
+      "exact_pct": 81.0,
+      "used_sys": 0
+    },
+    "kk_p4_100": {
+      "n": 100,
+      "vm_ok": 99,
+      "vm_ok_pct": 99.0,
+      "exact": 99,
+      "exact_pct": 99.0,
+      "used_sys": 0
+    },
+    "gsm8k_100": {
+      "n": 100,
+      "vm_ok": 96,
+      "vm_ok_pct": 96.0,
+      "exact": 15,
+      "exact_pct": 15.0,
+      "used_sys": 0
+    },
+    "zebra_61": {
+      "n": 61,
+      "vm_ok": 50,
+      "vm_ok_pct": 82.0,
+      "exact": 49,
+      "exact_pct": 80.3,
+      "used_sys": 0
+    }
+  }
+}

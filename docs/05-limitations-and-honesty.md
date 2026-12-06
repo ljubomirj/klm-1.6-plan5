@@ -1,7 +1,8 @@
 # 05 — Limitations, in plain terms
 
 This file exists so the model card cannot oversell. Each item is a measured failure, not
-a caveat.
+a caveat. v14 residuals are summarised at the end; see
+[`08-release-notes-v14.md`](08-release-notes-v14.md) for the full arms and numbers.
 
 ## 1. Long-form prose is still weak (lists are fixed)
 
@@ -75,3 +76,14 @@ liar.
 - The confidence layer is not cosmetic: on 56 prompts it moves exact answers from 55.4%
   to 82.1% without retraining, and the rewind loop turns 26 local failures into fixes in
   ~100 µs each.
+
+## v14 additions
+
+- **7.4K is extrapolation** (10% on needle/math) — the 8K adaptation mix only covered ~5.5K
+  tokens for one epoch. 1.7K reaches 70% and 3.6K 50%.
+- **Trigonometry is 40%** (vs 78–100% for popcnt/exp/log/pow): degree→radian `pi/180`
+  precision, fixable with a radian curriculum.
+- **Thinking rarely fires on GSM8K** (2% vs 78% on `v14_think_wasm_eval`), so phase-split
+  thinking has not yet lifted GSM8K or MATH-500 (MATH-500 4.0% at n=16).
+- **Five cumulative epochs** (v14 started from a 3-epoch v13.2) cost IFBench-300 4 pp
+  (16.3% → 12.3%); the next pass should restart from v8.

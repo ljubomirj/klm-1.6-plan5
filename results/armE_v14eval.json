@@ -1,0 +1,24 @@
+{
+  "tag": "armE_n16_split",
+  "suite": "v14_think_wasm_eval.jsonl",
+  "n": 60,
+  "exact": 44,
+  "exact_pct": 73.3,
+  "used_think_n": 57,
+  "used_think_pct": 95.0,
+  "mean_think_tokens": 39.1,
+  "policy_active_n": 0,
+  "rewinds_total": 0,
+  "routes": {
+    "vm_wasm": 60
+  },
+  "by_family": {
+    "V14_BIT_POPCNT": "20/20 (100.0%)",
+    "V14_TRANS_EXP": "4/4 (100.0%)",
+    "V14_TRANS_LOG": "6/7 (85.7%)",
+    "V14_TRANS_POW": "6/9 (66.7%)",
+    "V14_TRANS_TRIG": "8/20 (40.0%)"
+  },
+  "mean_ms": 1486.4,
+  "elapsed_s": 89.2
+}

@@ -114,4 +114,4 @@ collapsed v12's bogus-math reflex on IFBench from 76.7% to 0.0% after v12.2's tr
 - **A verifier trained on the model's own candidates**: improved AUROC (0.798 → 0.868)
   but never beat majority/NLL at top-1 selection.
 
-See [`07-release-notes-v12.4.md`](07-release-notes-v12.4.md) for the v12.4 audit of v12.3, the leak-free probe numbers, and the corpus telemetry-balance fix.
+See [`07-release-notes-v12.4.md`](07-release-notes-v12.4.md) for the v12.4 audit and [`08-release-notes-v14.md`](08-release-notes-v14.md) for the v14 thinking/WASM/8K results.

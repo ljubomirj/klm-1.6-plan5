@@ -1,0 +1,14 @@
+{
+  "total_train": 127172,
+  "total_eval_v14": 60,
+  "blocked_eval_count": 12065,
+  "zero_leakage_passed": true,
+  "think_rows": 4252,
+  "think_share_pct": 3.34,
+  "wasm_rows": 28797,
+  "wasm_share_pct": 22.64,
+  "transcendental_bitwise_rows": 2089,
+  "algebra_replay_added": 13596,
+  "mcr_think_wasm_verified": 739,
+  "typed_func_call_rows": 3200
+}

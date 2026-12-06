@@ -1,0 +1,169 @@
+{
+  "tag": "zs_ntk100k",
+  "depths": {
+    "1000": {
+      "n": 10,
+      "ok": 4,
+      "acc_pct": 40.0,
+      "mean_prompt_tokens": 1693.4,
+      "mean_ms": 9696.3,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 1687,
+          "gold": "28",
+          "ans": "1. 28 2. 12 3. 16 2.pca",
+          "route": "SAY",
+          "hit": true
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 1686,
+          "gold": "72",
+          "ans": "Solar photovoltaics and wind turbines generate renewable ene",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 1682,
+          "gold": "72",
+          "ans": "The answer is 4.",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 1690,
+          "gold": "86",
+          "ans": "Magnetic compass: base_units = 18 Apr 24 hours, bonus_units ",
+          "route": "SAY",
+          "hit": false
+        }
+      ]
+    },
+    "2000": {
+      "n": 10,
+      "ok": 0,
+      "acc_pct": 0.0,
+      "mean_prompt_tokens": 3562.0,
+      "mean_ms": 21831.6,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 3565,
+          "gold": "37",
+          "ans": "1. Solar heat evaporates ocean water into clouds 2. Rapid he",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 3560,
+          "gold": "102",
+          "ans": "Mutual gravitational attraction balances orbital motion arou",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 3555,
+          "gold": "19",
+          "ans": "Solar photovoltaic energy is produced by the Moon's gravity.",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 3560,
+          "gold": "132",
+          "ans": "84 bonserved energytrade(shedding)+2 bonus_units ~ rain_unit",
+          "route": "SAY",
+          "hit": false
+        }
+      ]
+    },
+    "4000": {
+      "n": 10,
+      "ok": 0,
+      "acc_pct": 0.0,
+      "mean_prompt_tokens": 7399.4,
+      "mean_ms": 51909.8,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 7392,
+          "gold": "37",
+          "ans": "I emulate the water cycle in a lab.",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 7396,
+          "gold": "66",
+          "ans": "Mutual gravitational attraction balances the Moon. ~28 T.",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 7398,
+          "gold": "41",
+          "ans": "The answer from ~85*(#109) should be tallest.",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 7411,
+          "gold": "92",
+          "ans": "2 renewable energy sources: solar, wind turbines, hydroelect",
+          "route": "SAY",
+          "hit": false
+        }
+      ]
+    },
+    "6800": {
+      "n": 10,
+      "ok": 0,
+      "acc_pct": 0.0,
+      "mean_prompt_tokens": 8403.4,
+      "mean_ms": 7.4,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 8399,
+          "gold": "34",
+          "ans": "[klm-vm] Prompt exceeds server --max-ctx budget; start a fre",
+          "route": "CTX_OVERFLOW",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 8406,
+          "gold": "76",
+          "ans": "[klm-vm] Prompt exceeds server --max-ctx budget; start a fre",
+          "route": "CTX_OVERFLOW",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 8403,
+          "gold": "65",
+          "ans": "[klm-vm] Prompt exceeds server --max-ctx budget; start a fre",
+          "route": "CTX_OVERFLOW",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 8413,
+          "gold": "50",
+          "ans": "[klm-vm] Prompt exceeds server --max-ctx budget; start a fre",
+          "route": "CTX_OVERFLOW",
+          "hit": false
+        }
+      ]
+    }
+  }
+}

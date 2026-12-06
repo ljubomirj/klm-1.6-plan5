@@ -1,0 +1,146 @@
+{
+  "v13_wasm": {
+    "adapter": "artifacts/2026-12-06-klm-plan5-v14-think-wasm/lora_plan5_v14_think_wasm.safetensors",
+    "n": 120,
+    "exact": 116,
+    "exact_pct": 96.7,
+    "vm_ok": 119,
+    "vm_ok_pct": 99.2,
+    "wasm_routed": 120,
+    "wasm_routed_pct": 100.0,
+    "wasm_ok": 119,
+    "wasm_exact": 116,
+    "wasm_trap_rate_pct": 0.8,
+    "mean_exec_ms": 0.149,
+    "mean_wasm_cmd_chars": 380.4,
+    "op_counts": {
+      "WASM": 120
+    },
+    "by_category": {
+      "WASM_COND_BRANCH": {
+        "n": 20,
+        "exact": 19,
+        "exact_pct": 95.0,
+        "vm_ok": 20,
+        "vm_ok_pct": 100.0,
+        "wasm_routed": 20,
+        "wasm_exact": 19,
+        "ops": {
+          "WASM": 20
+        },
+        "mean_exec_ms": 0.149
+      },
+      "WASM_EXPLICIT_TAG": {
+        "n": 20,
+        "exact": 19,
+        "exact_pct": 95.0,
+        "vm_ok": 20,
+        "vm_ok_pct": 100.0,
+        "wasm_routed": 20,
+        "wasm_exact": 19,
+        "ops": {
+          "WASM": 20
+        },
+        "mean_exec_ms": 0.153
+      },
+      "WASM_F64_MATH": {
+        "n": 20,
+        "exact": 18,
+        "exact_pct": 90.0,
+        "vm_ok": 19,
+        "vm_ok_pct": 95.0,
+        "wasm_routed": 20,
+        "wasm_exact": 18,
+        "ops": {
+          "WASM": 20
+        },
+        "mean_exec_ms": 0.131
+      },
+      "WASM_LOOP_SEQ": {
+        "n": 20,
+        "exact": 20,
+        "exact_pct": 100.0,
+        "vm_ok": 20,
+        "vm_ok_pct": 100.0,
+        "wasm_routed": 20,
+        "wasm_exact": 20,
+        "ops": {
+          "WASM": 20
+        },
+        "mean_exec_ms": 0.161
+      },
+      "WASM_MEM_ARRAY": {
+        "n": 20,
+        "exact": 20,
+        "exact_pct": 100.0,
+        "vm_ok": 20,
+        "vm_ok_pct": 100.0,
+        "wasm_routed": 20,
+        "wasm_exact": 20,
+        "ops": {
+          "WASM": 20
+        },
+        "mean_exec_ms": 0.169
+      },
+      "WASM_MULTI_ARITH": {
+        "n": 20,
+        "exact": 20,
+        "exact_pct": 100.0,
+        "vm_ok": 20,
+        "vm_ok_pct": 100.0,
+        "wasm_routed": 20,
+        "wasm_exact": 20,
+        "ops": {
+          "WASM": 20
+        },
+        "mean_exec_ms": 0.129
+      }
+    },
+    "sample_failures": [
+      {
+        "id": "wasm_eval_022",
+        "category": "WASM_F64_MATH",
+        "family": "wasm_f64_dist",
+        "prompt": "Compute the Euclidean distance between points (-20, -3) and (0, 0).",
+        "gold": "20.223748",
+        "answer": "",
+        "parsed_op": "WASM",
+        "vm_ok": false,
+        "raw_cmd": "<VM_WASM><W_RET_F64><W_LOC_F64>4<W_F64_CONST>-20<W_LOCAL_SET>0<W_F64_CONST>-3<W_LOCAL_SET>1<W_F64_CONST>0<W_LOCAL_SET>2<W_F64_CONST>0<W_LOCAL_SET>3<W_BLOCK><W_LOOP><W_LOCAL_GET>3<W_LOCAL_GET>0<W_I64_CONST>1<W_I64_ADD><W_"
+      },
+      {
+        "id": "wasm_eval_025",
+        "category": "WASM_F64_MATH",
+        "family": "wasm_f64_compound",
+        "prompt": "Compute 1000 * (1 + 10/100)^5.",
+        "gold": "1610.51",
+        "answer": "0.00001",
+        "parsed_op": "WASM",
+        "vm_ok": true,
+        "raw_cmd": "<VM_WASM><W_RET_F64><W_LOC_F64>4<W_F64_CONST>1000<W_LOCAL_SET>0<W_F64_CONST>1<W_LOCAL_SET>1<W_BLOCK><W_LOOP><W_LOCAL_GET>1<W_F64_CONST>5<W_F64_GE><W_BR_IF>1<W_LOCAL_GET>0<W_F64_CONST>1<W_LOCAL_GET>1<W_LOCAL_SET>2<W_LOCAL"
+      },
+      {
+        "id": "wasm_eval_058",
+        "category": "WASM_COND_BRANCH",
+        "family": "wasm_cond_tax",
+        "prompt": "Tax is 10% on income up to $40000 and 22% on the portion above $40000. Compute the tax on $14000.",
+        "gold": "1400",
+        "answer": "0",
+        "parsed_op": "WASM",
+        "vm_ok": true,
+        "raw_cmd": "<VM_WASM><W_RET_F64><W_LOC_F64>3<W_F64_CONST>14000<W_LOCAL_SET>0<W_LOCAL_GET>0<W_F64_CONST>40000<W_F64_LE><W_IF><W_LOCAL_GET>0<W_F64_CONST>0.1<W_F64_MUL><W_LOCAL_SET>1<W_ELSE><W_F64_CONST>4000<W_LOCAL_GET>0<W_F64_CONST>4"
+      },
+      {
+        "id": "wasm_eval_109",
+        "category": "WASM_EXPLICIT_TAG",
+        "family": "wasm_mem_dot",
+        "prompt": "Using WebAssembly, Compute the dot product of vectors [-5, 8, 8, -12] and [-15, 25, 15, -12].",
+        "gold": "539",
+        "answer": "95",
+        "parsed_op": "WASM",
+        "vm_ok": true,
+        "raw_cmd": "<VM_WASM><W_RET_I64><W_LOC_I64>2<W_MEM><W_I32_CONST>0<W_I64_CONST>-5<W_I64_STORE><W_I32_CONST>8<W_I64_CONST>8<W_I64_STORE><W_I32_CONST>16<W_I64_CONST>-12<W_I64_STORE><W_I32_CONST>64<W_I64_CONST>-15<W_I64_STORE><W_I32_CON"
+      }
+    ]
+  }
+}

@@ -18,15 +18,15 @@ prompt ──► KLM-1.6 (99M) ──► one route token ──► Zig engine �
 - **Adapter**: rank-32 LoRA over blocks 12–23 (29 MB in fp32), warm-started from v8 and
   trained for one epoch on 71,435 zero-leakage v12.4 rows (loss 0.4462, 3.62M target
   tokens, 14.54 GiB peak VRAM, `0.00e+00` pre/post adapter-OFF parity).
-- **Engine**: `klm-vm`, a single Zig binary with no runtime dependencies. CPU (AVX2,
+- **Engine**: `klm-vm`, a single Zig binary (wasm3 embedded) with no runtime dependencies. CPU (AVX2,
   `--threads`) or RX 7900 XTX via HIP (`--device gpu`, fp16 by default, `--gpu-fp32`
   opt-in). Serves OpenAI-compatible JSON/SSE, a built-in web chat UI, and the CLI
   surfaces `chat`, `agent`, `simulate`, `introspect`, `sample`, `best-of-n`.
 
-## The ISA, v6 (60/60 slots used)
+## The ISA, v8 (152 surgical tokens)
 
-The vocabulary is the stock 4,100 BPE rows plus 60 rows appended at `4100..4159`,
-guarded against the Engram table. When the adapter is off, those rows are proven
+The vocabulary is the stock 4,100 BPE rows plus 152 surgical rows used by the ISA
+(`4100..4251`), inside a `VOCAB_ROWS = 4352` table (100 additive slots still free). When the adapter is off, those rows are proven
 bit-identical to the stock model (`0.00e+00` drift).
 
 | Slots | Tokens |
@@ -38,6 +38,8 @@ bit-identical to the stock model (`0.00e+00` drift).
 | `4152..4156` | `<VM_EQN> <VM_LET> <VM_LOOP> <VM_BR_IF> <VM_END_BLK>` |
 | `4157..4158` | `<VM_SH>` (shell action), `<VM_SAY>` (concise speech) |
 | `4159` | **`<VM_SYS>`** — the self-introspection/control bus (ISA v6) |
+| `4160..4239` | `<VM_WASM>` compute sandbox: 80 WebAssembly opcode tokens (v13) |
+| `4240..4251` | **v14**: `<VM_THINK>`, `</VM_THINK>`, unsigned i64 compares, `popcnt`, `sin/cos/log/exp/pow` |
 
 `<VM_SYS>` takes sub-commands rather than new tokens, so the vocabulary is full but the
 capability surface is not:
@@ -94,7 +96,21 @@ work, because the model kept reproducing its own typos from the polluted context
 
 Every response carries `x_klm`: `quad`, `route`, `p_prod`, `dh15`, `offH`, `mip`,
 `q4_score`, `sys_calls`, `rewinds_used`, `idk_veto`, `q4_veto`, `humility_veto`,
-`nll_mean`, `finish_reason` (including `"length"` when the token clamp was hit).
+`used_think`, `think_tokens`, `policy_active`, `nll_mean`, `finish_reason`.
+
+### Thinking and policies (v14)
+
+`<VM_THINK> … </VM_THINK>` gives the model a private plan before it emits code, decoded at
+`--think-temp` (exploration) while everything after the closing tag is decoded at
+`--exec-temp` (usually 0). A `--policy file.wasm` module is consulted every step: it may
+change the temperature or request a KV rewind. Two reference policies (285 B / 313 B) ship
+in `policies/`; they are plain WebAssembly and need no engine rebuild.
+
+### Context (v14)
+
+`--max-ctx 8192 --rope yarn` enables the 8K YaRN/ABF RoPE path, bit-exact between the
+PyTorch training code and the Zig engine. The server preserves prior user/assistant/tool
+turns when a request has more than one user message.
 
 ## Sampling defaults
 

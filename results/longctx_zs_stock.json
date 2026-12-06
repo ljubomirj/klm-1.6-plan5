@@ -1,0 +1,169 @@
+{
+  "tag": "zs_stock",
+  "depths": {
+    "1000": {
+      "n": 10,
+      "ok": 2,
+      "acc_pct": 20.0,
+      "mean_prompt_tokens": 1693.4,
+      "mean_ms": 9746.2,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 1687,
+          "gold": "28",
+          "ans": "base_units=2 and bonus_units = 4<VM_LET>shedding_ratio=1/2<V",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 1686,
+          "gold": "72",
+          "ans": "Mutual gravitational attraction balances orbital motion arou",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 1682,
+          "gold": "72",
+          "ans": "Solar photovoltaic electricity.",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 1690,
+          "gold": "86",
+          "ans": "+22 + bonus_units = 64 + bona_units<VM_QUERY> base_units",
+          "route": "SAY",
+          "hit": false
+        }
+      ]
+    },
+    "2000": {
+      "n": 10,
+      "ok": 0,
+      "acc_pct": 0.0,
+      "mean_prompt_tokens": 3562.0,
+      "mean_ms": 21829.2,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 3565,
+          "gold": "37",
+          "ans": "Solar heat evaporates.",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 3560,
+          "gold": "102",
+          "ans": "Mars and Earth are approximately 24 hours a day. Solar, wind",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 3555,
+          "gold": "19",
+          "ans": "Solar heat evaporates as rain.",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 3560,
+          "gold": "132",
+          "ans": "My calculations so far have been: Bonus_units=8+3+3/2<VM_QUE",
+          "route": "SAY",
+          "hit": false
+        }
+      ]
+    },
+    "4000": {
+      "n": 10,
+      "ok": 0,
+      "acc_pct": 0.0,
+      "mean_prompt_tokens": 7399.4,
+      "mean_ms": 52477.3,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 7392,
+          "gold": "37",
+          "ans": "None future, d. Ultra-low cost of living.",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 7396,
+          "gold": "66",
+          "ans": "Here is a summarisation of the question: 1. What is the func",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 7398,
+          "gold": "41",
+          "ans": "How did you get to the Mars?",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 7411,
+          "gold": "92",
+          "ans": "Here is a summary of the relationship between the magnetic c",
+          "route": "SAY",
+          "hit": false
+        }
+      ]
+    },
+    "6800": {
+      "n": 10,
+      "ok": 0,
+      "acc_pct": 0.0,
+      "mean_prompt_tokens": 8403.4,
+      "mean_ms": 7.3,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 8399,
+          "gold": "34",
+          "ans": "[klm-vm] Prompt exceeds server --max-ctx budget; start a fre",
+          "route": "CTX_OVERFLOW",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 8406,
+          "gold": "76",
+          "ans": "[klm-vm] Prompt exceeds server --max-ctx budget; start a fre",
+          "route": "CTX_OVERFLOW",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 8403,
+          "gold": "65",
+          "ans": "[klm-vm] Prompt exceeds server --max-ctx budget; start a fre",
+          "route": "CTX_OVERFLOW",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 8413,
+          "gold": "50",
+          "ans": "[klm-vm] Prompt exceeds server --max-ctx budget; start a fre",
+          "route": "CTX_OVERFLOW",
+          "hit": false
+        }
+      ]
+    }
+  }
+}

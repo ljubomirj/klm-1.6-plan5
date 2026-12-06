@@ -1,23 +1,18 @@
 {
-  "timestamp": "2026-12-04T22:04:25.211364+00:00",
-  "model": "klm-1.6-plan5-v12.4",
-  "isa_version": "ISA v4 (60 tokens: 4100..4159; 16-bit RAM[65536])",
-  "init_adapter": "artifacts/2026-11-28-klm-plan5-v8/lora_plan5_v8.safetensors",
-  "train_data": "data/v12_4_introspective_chat_train.jsonl",
-  "train_rows": 71435,
-  "epochs": 1,
-  "batch_size": 32,
-  "lr": 0.00016,
-  "sft_history": [
+  "timestamp": "2026-12-06T20:39:06.896156+00:00",
+  "model": "klm-1.6-plan5-v14-8k",
+  "rope_mode": "yarn_8k",
+  "init_adapter": "artifacts/2026-12-06-klm-plan5-v14-think-wasm/lora_plan5_v14_think_wasm.safetensors",
+  "n_long": 1000,
+  "n_replay": 2000,
+  "history": [
     {
       "epoch": 1,
-      "loss": 0.44616,
-      "elapsed_s": 1588.6
+      "loss": 0.10379,
+      "elapsed_s": 587.8
     }
   ],
   "adapter_off_max_logit_diff": 0.0,
-  "adapter_tensors_saved": 337,
-  "adapter_path": "/opt/ljubomir/Whimsical/plan5/artifacts/2026-12-04-klm-plan5-v12.4/lora_plan5_v12_4.safetensors",
-  "peak_vram_mib": 14885.9,
-  "elapsed_s": 1607.9
+  "adapter_path": "/opt/ljubomir/Whimsical/plan5/artifacts/2026-12-06-klm-plan5-v14-8k/lora_plan5_v14_8k.safetensors",
+  "elapsed_s": 601.9
 }

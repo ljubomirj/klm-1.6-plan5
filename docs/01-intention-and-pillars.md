@@ -149,6 +149,8 @@ introspect *and* describe its introspection.
 | v9–v11 | 11-29 | CLI/shell specialist lineage, Q8 baking, Android binaries (archived) |
 | v12 → v12.2 | 12-03 → 12-04 | autonomous `<VM_SYS>`, conversational `<VM_SAY>`, strict quadrant contract |
 | v12.3 → v12.4 | 12-04 | self-knowledge, prose guards, list-spill trimming; v12.4 makes it leak-free and restores reasoning |
+| v13 → v13.2 | 12-05/06 | `<VM_WASM>` compute sandbox (80 tokens), MCR training, BFCL tool calls |
+| **v14** | 12-06 | `<VM_THINK>` + phase-split temperature, ISA v8 (152 tokens), wasm3 decoding policies, 8K YaRN |
 
 The v9–v11 phone work is preserved in this repository's git history. It is not carried
 forward because merged Q8 `.klmq` weights remove the adapter toggle that the epistemic

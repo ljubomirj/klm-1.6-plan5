@@ -1,0 +1,22 @@
+{
+  "tag": "armE_n16_split",
+  "suite": "dirb_gsm8k_eval.jsonl",
+  "n": 100,
+  "exact": 18,
+  "exact_pct": 18.0,
+  "used_think_n": 10,
+  "used_think_pct": 10.0,
+  "mean_think_tokens": 51.0,
+  "policy_active_n": 0,
+  "rewinds_total": 0,
+  "routes": {
+    "vm_eqn": 74,
+    "vm_wasm": 25,
+    "RAW": 1
+  },
+  "by_family": {
+    "gsm8k_official_test": "18/100 (18.0%)"
+  },
+  "mean_ms": 2131.4,
+  "elapsed_s": 213.1
+}

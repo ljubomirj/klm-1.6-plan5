@@ -1,0 +1,25 @@
+{
+  "tag": "armD_wasm_pol2",
+  "suite": "v14_think_wasm_eval.jsonl",
+  "n": 60,
+  "exact": 42,
+  "exact_pct": 70.0,
+  "used_think_n": 47,
+  "used_think_pct": 78.3,
+  "mean_think_tokens": 37.9,
+  "policy_active_n": 60,
+  "rewinds_total": 26,
+  "routes": {
+    "vm_wasm": 58,
+    "RAW": 2
+  },
+  "by_family": {
+    "V14_BIT_POPCNT": "18/20 (90.0%)",
+    "V14_TRANS_EXP": "4/4 (100.0%)",
+    "V14_TRANS_LOG": "5/7 (71.4%)",
+    "V14_TRANS_POW": "7/9 (77.8%)",
+    "V14_TRANS_TRIG": "8/20 (40.0%)"
+  },
+  "mean_ms": 1276.9,
+  "elapsed_s": 76.6
+}

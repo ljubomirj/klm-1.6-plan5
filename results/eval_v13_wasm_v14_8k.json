@@ -1,0 +1,146 @@
+{
+  "v13_wasm": {
+    "adapter": "artifacts/2026-12-06-klm-plan5-v14-8k/lora_plan5_v14_8k.safetensors",
+    "n": 120,
+    "exact": 116,
+    "exact_pct": 96.7,
+    "vm_ok": 120,
+    "vm_ok_pct": 100.0,
+    "wasm_routed": 120,
+    "wasm_routed_pct": 100.0,
+    "wasm_ok": 120,
+    "wasm_exact": 116,
+    "wasm_trap_rate_pct": 0.0,
+    "mean_exec_ms": 0.149,
+    "mean_wasm_cmd_chars": 383.2,
+    "op_counts": {
+      "WASM": 120
+    },
+    "by_category": {
+      "WASM_COND_BRANCH": {
+        "n": 20,
+        "exact": 19,
+        "exact_pct": 95.0,
+        "vm_ok": 20,
+        "vm_ok_pct": 100.0,
+        "wasm_routed": 20,
+        "wasm_exact": 19,
+        "ops": {
+          "WASM": 20
+        },
+        "mean_exec_ms": 0.149
+      },
+      "WASM_EXPLICIT_TAG": {
+        "n": 20,
+        "exact": 20,
+        "exact_pct": 100.0,
+        "vm_ok": 20,
+        "vm_ok_pct": 100.0,
+        "wasm_routed": 20,
+        "wasm_exact": 20,
+        "ops": {
+          "WASM": 20
+        },
+        "mean_exec_ms": 0.153
+      },
+      "WASM_F64_MATH": {
+        "n": 20,
+        "exact": 19,
+        "exact_pct": 95.0,
+        "vm_ok": 20,
+        "vm_ok_pct": 100.0,
+        "wasm_routed": 20,
+        "wasm_exact": 19,
+        "ops": {
+          "WASM": 20
+        },
+        "mean_exec_ms": 0.133
+      },
+      "WASM_LOOP_SEQ": {
+        "n": 20,
+        "exact": 20,
+        "exact_pct": 100.0,
+        "vm_ok": 20,
+        "vm_ok_pct": 100.0,
+        "wasm_routed": 20,
+        "wasm_exact": 20,
+        "ops": {
+          "WASM": 20
+        },
+        "mean_exec_ms": 0.161
+      },
+      "WASM_MEM_ARRAY": {
+        "n": 20,
+        "exact": 18,
+        "exact_pct": 90.0,
+        "vm_ok": 20,
+        "vm_ok_pct": 100.0,
+        "wasm_routed": 20,
+        "wasm_exact": 18,
+        "ops": {
+          "WASM": 20
+        },
+        "mean_exec_ms": 0.172
+      },
+      "WASM_MULTI_ARITH": {
+        "n": 20,
+        "exact": 20,
+        "exact_pct": 100.0,
+        "vm_ok": 20,
+        "vm_ok_pct": 100.0,
+        "wasm_routed": 20,
+        "wasm_exact": 20,
+        "ops": {
+          "WASM": 20
+        },
+        "mean_exec_ms": 0.128
+      }
+    },
+    "sample_failures": [
+      {
+        "id": "wasm_eval_022",
+        "category": "WASM_F64_MATH",
+        "family": "wasm_f64_dist",
+        "prompt": "Compute the Euclidean distance between points (-20, -3) and (0, 0).",
+        "gold": "20.223748",
+        "answer": "409",
+        "parsed_op": "WASM",
+        "vm_ok": true,
+        "raw_cmd": "<VM_WASM><W_RET_F64><W_LOC_F64>4<W_F64_CONST>-20<W_LOCAL_SET>0<W_F64_CONST>-3<W_LOCAL_SET>1<W_F64_CONST>0<W_LOCAL_SET>2<W_F64_CONST>0<W_LOCAL_SET>3<W_BLOCK><W_LOOP><W_LOCAL_GET>3<W_LOCAL_GET>0<W_F64_SUB><W_LOCAL_TEE>0<W_"
+      },
+      {
+        "id": "wasm_eval_051",
+        "category": "WASM_COND_BRANCH",
+        "family": "wasm_cond_ship",
+        "prompt": "Shipping costs $5 for up to 5 kg, $12 for 6 to 15 kg, and $20 plus $2 per kg over 15 kg. What is the shipping cost for 21 kg?",
+        "gold": "32",
+        "answer": "33",
+        "parsed_op": "WASM",
+        "vm_ok": true,
+        "raw_cmd": "<VM_WASM><W_RET_I64><W_LOC_I64>2<W_I64_CONST>21<W_LOCAL_SET>0<W_LOCAL_GET>0<W_I64_CONST>5<W_I64_LE_S><W_IF><W_I64_CONST>5<W_LOCAL_SET>1<W_ELSE><W_LOCAL_GET>0<W_I64_CONST>12<W_I64_ADD><W_I64_CONST>20<W_I64_MUL><W_I64_ADD>"
+      },
+      {
+        "id": "wasm_eval_067",
+        "category": "WASM_MEM_ARRAY",
+        "family": "wasm_mem_dot",
+        "prompt": "Compute the dot product of vectors [6, -15, 19, 3] and [-15, 3, 1, 6].",
+        "gold": "-98",
+        "answer": "-21",
+        "parsed_op": "WASM",
+        "vm_ok": true,
+        "raw_cmd": "<VM_WASM><W_RET_I64><W_LOC_I64>2<W_MEM><W_I32_CONST>0<W_I64_CONST>6<W_I64_STORE><W_I32_CONST>8<W_I64_CONST>-15<W_I64_STORE><W_I32_CONST>16<W_I64_CONST>19<W_I64_STORE><W_I32_CONST>24<W_I64_CONST>3<W_I64_STORE><W_I32_CONST"
+      },
+      {
+        "id": "wasm_eval_079",
+        "category": "WASM_MEM_ARRAY",
+        "family": "wasm_mem_sum",
+        "prompt": "Compute the sum of the array [-6, 0, 50, -2].",
+        "gold": "42",
+        "answer": "-8",
+        "parsed_op": "WASM",
+        "vm_ok": true,
+        "raw_cmd": "<VM_WASM><W_RET_I64><W_LOC_I64>2<W_MEM><W_I32_CONST>0<W_I64_CONST>-6<W_I64_STORE><W_I32_CONST>8<W_I64_CONST>0<W_I64_STORE><W_I32_CONST>16<W_I64_CONST>-2<W_I64_STORE><W_I64_CONST>0<W_LOCAL_SET>0<W_I64_CONST>0<W_LOCAL_SET>"
+      }
+    ]
+  }
+}
