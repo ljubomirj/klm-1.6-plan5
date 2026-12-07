@@ -1,0 +1,128 @@
+{
+  "tag": "adapted_yarn8k",
+  "depths": {
+    "1000": {
+      "n": 10,
+      "ok": 7,
+      "acc_pct": 70.0,
+      "mean_prompt_tokens": 1693.4,
+      "mean_ms": 9770.0,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 1687,
+          "gold": "28",
+          "ans": "28 bases = 28 * base_units",
+          "route": "SAY",
+          "hit": true
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 1686,
+          "gold": "72",
+          "ans": "72",
+          "route": "vm_wasm",
+          "hit": true
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 1682,
+          "gold": "72",
+          "ans": "72 bonus_units=30 base_units",
+          "route": "SAY",
+          "hit": true
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 1690,
+          "gold": "86",
+          "ans": "The local vm_eqn solver rejected the program it generated, s",
+          "route": "DISPATCH_FAIL",
+          "hit": false
+        }
+      ]
+    },
+    "2000": {
+      "n": 10,
+      "ok": 5,
+      "acc_pct": 50.0,
+      "mean_prompt_tokens": 3562.0,
+      "mean_ms": 21815.9,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 3565,
+          "gold": "37",
+          "ans": "16 base_units_base=37<VM_LET> base_unit=37-base_units-16<VM_",
+          "route": "SAY",
+          "hit": true
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 3560,
+          "gold": "102",
+          "ans": "The local vm_wasm solver rejected the program it generated, ",
+          "route": "DISPATCH_FAIL",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 3555,
+          "gold": "19",
+          "ans": "19",
+          "route": "SAY",
+          "hit": true
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 3560,
+          "gold": "132",
+          "ans": "168",
+          "route": "vm_wasm",
+          "hit": false
+        }
+      ]
+    },
+    "4000": {
+      "n": 10,
+      "ok": 1,
+      "acc_pct": 10.0,
+      "mean_prompt_tokens": 7399.4,
+      "mean_ms": 52171.5,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 7392,
+          "gold": "37",
+          "ans": "21 bars tall! Why do you think weathers in the next one shou",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 7396,
+          "gold": "66",
+          "ans": "The local vm_wasm solver rejected the program it generated, ",
+          "route": "DISPATCH_FAIL",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 7398,
+          "gold": "41",
+          "ans": "29",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 7411,
+          "gold": "92",
+          "ans": "21 bows and 3 replicas were also generated. Here is the summ",
+          "route": "SAY",
+          "hit": false
+        }
+      ]
+    }
+  }
+}

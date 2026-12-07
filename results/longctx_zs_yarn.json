@@ -1,0 +1,169 @@
+{
+  "tag": "zs_yarn",
+  "depths": {
+    "1000": {
+      "n": 10,
+      "ok": 3,
+      "acc_pct": 30.0,
+      "mean_prompt_tokens": 1693.4,
+      "mean_ms": 9745.6,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 1687,
+          "gold": "28",
+          "ans": "1. 28 bars, 42 2. 1 bars, bonus_units 2. Last sentence",
+          "route": "SAY",
+          "hit": true
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 1686,
+          "gold": "72",
+          "ans": "More than 51 memes global, with 21 memories global.",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 1682,
+          "gold": "72",
+          "ans": "2 renewable energy sources are 10, 8, 6, 10. THDA provides b",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 1690,
+          "gold": "86",
+          "ans": "Multiple lines ~ base_units = 64 bonus_units # Multiple line",
+          "route": "SAY",
+          "hit": false
+        }
+      ]
+    },
+    "2000": {
+      "n": 10,
+      "ok": 2,
+      "acc_pct": 20.0,
+      "mean_prompt_tokens": 3562.0,
+      "mean_ms": 21901.3,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 3565,
+          "gold": "37",
+          "ans": "Shedding leaves patterns and whilst the Moon's cycle, what? ",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 3560,
+          "gold": "102",
+          "ans": "Shedding leaves, low ocean tides, the Moon's gravitational p",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 3555,
+          "gold": "19",
+          "ans": "Solar photovoltaics and wind turbines generate electricity.",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 3560,
+          "gold": "132",
+          "ans": "84 for 84, the number of tree species is +3, because they ar",
+          "route": "SAY",
+          "hit": false
+        }
+      ]
+    },
+    "4000": {
+      "n": 10,
+      "ok": 0,
+      "acc_pct": 0.0,
+      "mean_prompt_tokens": 7399.4,
+      "mean_ms": 52106.9,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 7392,
+          "gold": "37",
+          "ans": "The answer for one Sun and rain (#10) does not summarize the",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 7396,
+          "gold": "66",
+          "ans": "2 renewable energy sources. \u2022 Wind turbine blades. Generatin",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 7398,
+          "gold": "41",
+          "ans": "I'm not sure why we would be able to choose a(#1) and answer",
+          "route": "SAY",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 7411,
+          "gold": "92",
+          "ans": "Honeybees collect flower nectar, reduce its moisture, and se",
+          "route": "SAY",
+          "hit": false
+        }
+      ]
+    },
+    "6800": {
+      "n": 10,
+      "ok": 0,
+      "acc_pct": 0.0,
+      "mean_prompt_tokens": 8403.4,
+      "mean_ms": 7.4,
+      "samples": [
+        {
+          "kind": "needle_recall",
+          "ptoks": 8399,
+          "gold": "34",
+          "ans": "[klm-vm] Prompt exceeds server --max-ctx budget; start a fre",
+          "route": "CTX_OVERFLOW",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 8406,
+          "gold": "76",
+          "ans": "[klm-vm] Prompt exceeds server --max-ctx budget; start a fre",
+          "route": "CTX_OVERFLOW",
+          "hit": false
+        },
+        {
+          "kind": "needle_recall",
+          "ptoks": 8403,
+          "gold": "65",
+          "ans": "[klm-vm] Prompt exceeds server --max-ctx budget; start a fre",
+          "route": "CTX_OVERFLOW",
+          "hit": false
+        },
+        {
+          "kind": "longctx_math",
+          "ptoks": 8413,
+          "gold": "50",
+          "ans": "[klm-vm] Prompt exceeds server --max-ctx budget; start a fre",
+          "route": "CTX_OVERFLOW",
+          "hit": false
+        }
+      ]
+    }
+  }
+}

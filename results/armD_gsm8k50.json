@@ -1,0 +1,21 @@
+{
+  "tag": "armD_wasm_pol2",
+  "suite": "dirb_gsm8k_eval.jsonl",
+  "n": 50,
+  "exact": 10,
+  "exact_pct": 20.0,
+  "used_think_n": 0,
+  "used_think_pct": 0.0,
+  "mean_think_tokens": 0.0,
+  "policy_active_n": 50,
+  "rewinds_total": 30,
+  "routes": {
+    "vm_wasm": 12,
+    "vm_eqn": 38
+  },
+  "by_family": {
+    "gsm8k_official_test": "10/50 (20.0%)"
+  },
+  "mean_ms": 1935.5,
+  "elapsed_s": 96.8
+}

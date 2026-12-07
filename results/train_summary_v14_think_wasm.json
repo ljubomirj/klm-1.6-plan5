@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-12-06T18:09:21.313551+00:00",
+  "model": "klm-1.6-plan5-v14-think-wasm",
+  "isa_version": "ISA v8 (152 tokens: 4100..4251; <VM_THINK> + wasm3 i64+f64+transcendental)",
+  "init_adapter": "artifacts/2026-12-06-klm-plan5-v13.2-mcr-overnight/lora_plan5_v13_2_mcr_overnight.safetensors",
+  "train_data": "data/v14_think_wasm_train.jsonl",
+  "train_rows": 127172,
+  "epochs": 2,
+  "batch_size": 32,
+  "lr": 0.00012,
+  "sft_history": [
+    {
+      "epoch": 1,
+      "loss": 0.18379,
+      "elapsed_s": 2884.9
+    },
+    {
+      "epoch": 2,
+      "loss": 0.1196,
+      "elapsed_s": 2912.7
+    }
+  ],
+  "adapter_off_max_logit_diff": 0.0,
+  "adapter_tensors_saved": 337,
+  "adapter_path": "/opt/ljubomir/Whimsical/plan5/artifacts/2026-12-06-klm-plan5-v14-think-wasm/lora_plan5_v14_think_wasm.safetensors",
+  "peak_vram_mib": 14891.0,
+  "elapsed_s": 5812.3
+}

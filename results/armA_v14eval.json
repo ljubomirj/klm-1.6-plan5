@@ -1,0 +1,26 @@
+{
+  "tag": "armA_greedy",
+  "suite": "v14_think_wasm_eval.jsonl",
+  "n": 60,
+  "exact": 44,
+  "exact_pct": 73.3,
+  "used_think_n": 47,
+  "used_think_pct": 78.3,
+  "mean_think_tokens": 39.4,
+  "policy_active_n": 0,
+  "rewinds_total": 0,
+  "routes": {
+    "vm_wasm": 58,
+    "DISPATCH_FAIL": 1,
+    "RAW": 1
+  },
+  "by_family": {
+    "V14_BIT_POPCNT": "19/20 (95.0%)",
+    "V14_TRANS_EXP": "4/4 (100.0%)",
+    "V14_TRANS_LOG": "6/7 (85.7%)",
+    "V14_TRANS_POW": "7/9 (77.8%)",
+    "V14_TRANS_TRIG": "8/20 (40.0%)"
+  },
+  "mean_ms": 1168.5,
+  "elapsed_s": 70.1
+}

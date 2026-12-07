@@ -1,0 +1,25 @@
+{
+  "tag": "armB_split085",
+  "suite": "v14_think_wasm_eval.jsonl",
+  "n": 60,
+  "exact": 41,
+  "exact_pct": 68.3,
+  "used_think_n": 47,
+  "used_think_pct": 78.3,
+  "mean_think_tokens": 41.3,
+  "policy_active_n": 0,
+  "rewinds_total": 0,
+  "routes": {
+    "vm_wasm": 55,
+    "RAW": 5
+  },
+  "by_family": {
+    "V14_BIT_POPCNT": "18/20 (90.0%)",
+    "V14_TRANS_EXP": "3/4 (75.0%)",
+    "V14_TRANS_LOG": "5/7 (71.4%)",
+    "V14_TRANS_POW": "7/9 (77.8%)",
+    "V14_TRANS_TRIG": "8/20 (40.0%)"
+  },
+  "mean_ms": 1159.2,
+  "elapsed_s": 69.6
+}

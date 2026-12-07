@@ -1,0 +1,26 @@
+{
+  "tag": "v14_8k_shortctx",
+  "suite": "v14_think_wasm_eval.jsonl",
+  "n": 60,
+  "exact": 40,
+  "exact_pct": 66.7,
+  "used_think_n": 45,
+  "used_think_pct": 75.0,
+  "mean_think_tokens": 39.7,
+  "policy_active_n": 0,
+  "rewinds_total": 0,
+  "routes": {
+    "vm_wasm": 56,
+    "DISPATCH_FAIL": 3,
+    "RAW": 1
+  },
+  "by_family": {
+    "V14_BIT_POPCNT": "20/20 (100.0%)",
+    "V14_TRANS_EXP": "4/4 (100.0%)",
+    "V14_TRANS_LOG": "4/7 (57.1%)",
+    "V14_TRANS_POW": "4/9 (44.4%)",
+    "V14_TRANS_TRIG": "8/20 (40.0%)"
+  },
+  "mean_ms": 595.7,
+  "elapsed_s": 35.7
+}

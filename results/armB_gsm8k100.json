@@ -1,0 +1,22 @@
+{
+  "tag": "armB_split085",
+  "suite": "dirb_gsm8k_eval.jsonl",
+  "n": 100,
+  "exact": 16,
+  "exact_pct": 16.0,
+  "used_think_n": 2,
+  "used_think_pct": 2.0,
+  "mean_think_tokens": 44.5,
+  "policy_active_n": 0,
+  "rewinds_total": 0,
+  "routes": {
+    "vm_wasm": 29,
+    "vm_eqn": 70,
+    "DISPATCH_FAIL": 1
+  },
+  "by_family": {
+    "gsm8k_official_test": "16/100 (16.0%)"
+  },
+  "mean_ms": 1632.1,
+  "elapsed_s": 163.2
+}

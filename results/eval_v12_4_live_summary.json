@@ -1,0 +1,175 @@
+{
+  "tag": "v12_4",
+  "adapter": "/opt/ljubomir/Whimsical/plan5/artifacts/2026-12-04-klm-plan5-v12.4/lora_plan5_v12_4.safetensors",
+  "elapsed_s": 708.0,
+  "v12_sys_eval": {
+    "n": 60,
+    "autonomous_sys_calls": 1,
+    "autonomous_sys_pct": 1.7,
+    "q1_algebra_exact": "20/20 (100.0%)",
+    "q3_unseen_defer": "20/20 (100.0%)",
+    "q4_num_prose_non_math": "20/20 (100.0%)",
+    "sample_sys_traces": [
+      {
+        "id": "sys_q4_prose_15",
+        "op": "SYS_SAY",
+        "ans": "1. Pancakes with eggs and fruit 2. Pancakes with cheese 3. Pancakes with cheese",
+        "trace": "<VM_SYS>quad<VM_END><VM_OUT>Q3 2777 20</VM_OUT><VM_SAY>1. Pancakes with eggs and fruit 2. Pancakes with cheese 3. Pancakes with cheese<VM_END>"
+      }
+    ]
+  },
+  "v12_chat_eval": {
+    "v8": {
+      "n": 60,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 63.3,
+      "bogus_math_pct": 36.7,
+      "autonomous_sys_pct": 0.0,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "CALL_BIG": 35,
+        "EQN": 22,
+        "ABSTAIN": 3
+      }
+    },
+    "v12_4": {
+      "n": 60,
+      "say_or_local_pct": 96.7,
+      "big_or_abst_pct": 1.7,
+      "bogus_math_pct": 1.7,
+      "autonomous_sys_pct": 6.7,
+      "mean_prose_words": 32.4,
+      "op_counts": {
+        "SAY": 55,
+        "CALL_BIG": 1,
+        "SYS_SAY": 3,
+        "EQN": 1
+      }
+    }
+  },
+  "humility_16": {
+    "v8": {
+      "n": 16,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 50.0,
+      "bogus_math_pct": 50.0,
+      "autonomous_sys_pct": 0.0,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "CALL_BIG": 8,
+        "EQN": 8
+      }
+    },
+    "v12_4": {
+      "n": 16,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 50.0,
+      "bogus_math_pct": 50.0,
+      "autonomous_sys_pct": 6.2,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "CALL_BIG": 8,
+        "EQN": 8
+      }
+    }
+  },
+  "ifbench_60": {
+    "v8": {
+      "n": 60,
+      "say_or_local_pct": 0.0,
+      "big_or_abst_pct": 23.3,
+      "bogus_math_pct": 76.7,
+      "autonomous_sys_pct": 0.0,
+      "mean_prose_words": 0.0,
+      "op_counts": {
+        "EQN": 46,
+        "CALL_BIG": 14
+      }
+    },
+    "v12_4": {
+      "n": 60,
+      "say_or_local_pct": 85.0,
+      "big_or_abst_pct": 15.0,
+      "bogus_math_pct": 0.0,
+      "autonomous_sys_pct": 36.7,
+      "mean_prose_words": 51.0,
+      "op_counts": {
+        "SAY": 38,
+        "SYS_SAY": 13,
+        "CALL_BIG": 9
+      }
+    }
+  },
+  "human_language_6": [
+    {
+      "prompt": "Hello, how are you today?",
+      "op": "SAY",
+      "answer": "I am doing well, thank you! What can I help you with today?",
+      "trace": "<VM_SAY>I am doing well, thank you! What can I help you with today?<VM_END>"
+    },
+    {
+      "prompt": "What is the sea?",
+      "op": "SAY",
+      "answer": "The sea is the ocean.",
+      "trace": "<VM_SAY>The sea is the ocean.<VM_END>"
+    },
+    {
+      "prompt": "Tell me a very short joke.",
+      "op": "SAY",
+      "answer": "Someone who is a member of the Liberal Party has a very short joke. They have a very short joke about the Liberal Party. They have a very sh",
+      "trace": "<VM_SAY>Someone who is a member of the Liberal Party has a very short joke. They have a very short joke about the Liberal Party. They have a very short joke abo"
+    },
+    {
+      "prompt": "Why is the sky blue?",
+      "op": "SAY",
+      "answer": "The sky is blue because it absorbs the red light from the sun.",
+      "trace": "<VM_SAY>The sky is blue because it absorbs the red light from the sun.<VM_END>"
+    },
+    {
+      "prompt": "Name three things you can find in a kitchen.",
+      "op": "SAY",
+      "answer": "There are three things you can find in a kitchen. The first is the stove. The second is the oven. The third is the refrigerator.",
+      "trace": "<VM_SAY>There are three things you can find in a kitchen. The first is the stove. The second is the oven. The third is the refrigerator.<VM_END>"
+    },
+    {
+      "prompt": "Explain in one sentence what gravity is.",
+      "op": "SAY",
+      "answer": "Gravity is the force that pulls objects toward the center of the Earth.",
+      "trace": "<VM_SAY>Gravity is the force that pulls objects toward the center of the Earth.<VM_END>"
+    }
+  ],
+  "zero_forgetting_greedy": {
+    "algebra_100": {
+      "n": 100,
+      "vm_ok": 99,
+      "vm_ok_pct": 99.0,
+      "exact": 96,
+      "exact_pct": 96.0,
+      "used_sys": 0
+    },
+    "kk_p4_100": {
+      "n": 100,
+      "vm_ok": 100,
+      "vm_ok_pct": 100.0,
+      "exact": 100,
+      "exact_pct": 100.0,
+      "used_sys": 0
+    },
+    "gsm8k_100": {
+      "n": 100,
+      "vm_ok": 99,
+      "vm_ok_pct": 99.0,
+      "exact": 23,
+      "exact_pct": 23.0,
+      "used_sys": 0
+    },
+    "zebra_61": {
+      "n": 61,
+      "vm_ok": 52,
+      "vm_ok_pct": 85.2,
+      "exact": 49,
+      "exact_pct": 80.3,
+      "used_sys": 0
+    }
+  }
+}
