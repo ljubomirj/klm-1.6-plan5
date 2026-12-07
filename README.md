@@ -29,6 +29,8 @@ stable across releases; the version lives in the adapter filename, `--model-name
 table. Each update replaces `lora/`, `bin/`, `policies/` and `docs/` in place; previous releases stay
 in git history.
 
+**Mirrors:** [HuggingFace](https://huggingface.co/ljupco/klm-1.6-plan5) · [GitHub](https://github.com/ljubomirj/klm-1.6-plan5)
+
 v14 is the "think + WASM + 8K" release. On top of the v12 epistemic agent it adds:
 
 - **`<VM_THINK>` … `</VM_THINK>`** — a private reasoning phase before any tool call, with
