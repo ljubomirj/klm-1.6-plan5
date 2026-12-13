@@ -1,0 +1,25 @@
+{
+  "harvest_s": 138.9,
+  "train_s": 82.2,
+  "total_s": 227.7,
+  "steps": 4000,
+  "train_docs": 240,
+  "dev_docs": 120,
+  "t1_bpb_tax": 0.0,
+  "pre_warmup": {
+    "mtp2_edit_pct": 39.03,
+    "mtp3_edit_pct": 34.79,
+    "mtp2_tool_pct": 40.41,
+    "mtp3_tool_pct": 36.12,
+    "mtp2_asst_pct": 36.79,
+    "mtp3_asst_pct": 32.3
+  },
+  "post_warmup": {
+    "mtp2_edit_pct": 52.2,
+    "mtp3_edit_pct": 44.32,
+    "mtp2_tool_pct": 53.41,
+    "mtp3_tool_pct": 46.14,
+    "mtp2_asst_pct": 48.58,
+    "mtp3_asst_pct": 41.62
+  }
+}

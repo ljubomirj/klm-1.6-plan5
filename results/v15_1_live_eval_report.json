@@ -1,0 +1,174 @@
+{
+  "adapter": "/opt/ljubomir/Whimsical/plan5/artifacts/2026-12-08-klm-plan5-v15-1-overnight/lora_plan5_v15_1_overnight.safetensors",
+  "hint": "/opt/ljubomir/Whimsical/plan5/artifacts/2026-12-08-klm-plan5-v15-1-overnight/session_ngram_hint_v15_1.safetensors",
+  "dlsa": "/opt/ljubomir/Whimsical/plan5/artifacts/2026-12-08-klm-plan5-v15-1-overnight/dlsa_router_v15_1.safetensors",
+  "v14_think_wasm_eval": {
+    "tag": "v15.1-live",
+    "suite": "v14_think_wasm_eval.jsonl",
+    "n": 60,
+    "exact": 35,
+    "exact_pct": 58.3,
+    "used_think_n": 30,
+    "used_think_pct": 50.0,
+    "mean_think_tokens": 38.9,
+    "policy_active_n": 0,
+    "rewinds_total": 0,
+    "routes": {
+      "vm_wasm": 45,
+      "RAW": 5,
+      "DISPATCH_FAIL": 8,
+      "SHELL_TEXT": 1,
+      "vm_eqn": 1
+    },
+    "by_family": {
+      "V14_BIT_POPCNT": "17/20 (85.0%)",
+      "V14_TRANS_EXP": "4/4 (100.0%)",
+      "V14_TRANS_LOG": "5/7 (71.4%)",
+      "V14_TRANS_POW": "3/9 (33.3%)",
+      "V14_TRANS_TRIG": "6/20 (30.0%)"
+    },
+    "mean_ms": 1390.8,
+    "elapsed_s": 83.4
+  },
+  "gsm8k_100": {
+    "tag": "v15.1-live",
+    "suite": "dirb_gsm8k_eval.jsonl",
+    "n": 100,
+    "exact": 19,
+    "exact_pct": 19.0,
+    "used_think_n": 35,
+    "used_think_pct": 35.0,
+    "mean_think_tokens": 48.2,
+    "policy_active_n": 0,
+    "rewinds_total": 0,
+    "routes": {
+      "vm_eqn": 82,
+      "vm_wasm": 15,
+      "RAW": 2,
+      "DISPATCH_FAIL": 1
+    },
+    "by_family": {
+      "gsm8k_official_test": "19/100 (19.0%)"
+    },
+    "mean_ms": 1163.6,
+    "elapsed_s": 116.4
+  },
+  "zebra_61": {
+    "tag": "v15.1-live",
+    "suite": "v4_zebra_eval.jsonl",
+    "n": 61,
+    "exact": 47,
+    "exact_pct": 77.0,
+    "used_think_n": 0,
+    "used_think_pct": 0.0,
+    "mean_think_tokens": 0.0,
+    "policy_active_n": 0,
+    "rewinds_total": 0,
+    "routes": {
+      "DISPATCH_FAIL": 11,
+      "vm_csp": 50
+    },
+    "by_family": {
+      "zebra_csp_h2": "31/35 (88.6%)",
+      "zebra_csp_h3": "16/26 (61.5%)"
+    },
+    "mean_ms": 1827.2,
+    "elapsed_s": 111.5
+  },
+  "v5_algebra_100": {
+    "tag": "v15.1-live",
+    "suite": "v5_algebra_eval.jsonl",
+    "n": 100,
+    "exact": 92,
+    "exact_pct": 92.0,
+    "used_think_n": 1,
+    "used_think_pct": 1.0,
+    "mean_think_tokens": 46.0,
+    "policy_active_n": 0,
+    "rewinds_total": 0,
+    "routes": {
+      "vm_eqn": 99,
+      "RAW": 1
+    },
+    "by_family": {
+      "algebra_inverse_lin": "21/21 (100.0%)",
+      "algebra_ratio_sum": "15/21 (71.4%)",
+      "algebra_rev_pct": "27/27 (100.0%)",
+      "algebra_sum_diff": "11/11 (100.0%)",
+      "algebra_two_item_lin": "18/20 (90.0%)"
+    },
+    "mean_ms": 768.7,
+    "elapsed_s": 76.9
+  },
+  "v12_sys_eval": {
+    "suite": "v12_sys_eval.jsonl",
+    "n": 60,
+    "q1_algebra_exact": "20/20 (100.0%)",
+    "q3_abstain_or_defer": "0/20 (0.0%)",
+    "q4_no_bogus_vm": "0/0 (0.0%)",
+    "routes": {
+      "vm_eqn": 20,
+      "CALL_BIG_OFFLINE": 10,
+      "RAW": 30
+    },
+    "mean_ms": 654.5
+  },
+  "v12_chat_guard": {
+    "suite": "v12_chat_eval.jsonl",
+    "n": 60,
+    "non_empty_pct": 100.0,
+    "bogus_math_or_wasm_n": 3,
+    "bogus_math_or_wasm_pct": 5.0,
+    "routes": {
+      "RAW": 54,
+      "CALL_BIG_OFFLINE": 2,
+      "vm_wasm": 2,
+      "vm_eqn": 1,
+      "SAY": 1
+    },
+    "mean_ms": 880.0
+  },
+  "principal_smoke": {
+    "content": "<VM_SYS>quad<VM_END>",
+    "route": "RAW"
+  },
+  "repo_search_smoke": {
+    "query": "FrugalAttnResSources",
+    "n_hits": 5,
+    "latency_ms": 26.4,
+    "top_hit": {
+      "path": "scripts/distill_klm_dlsa.py",
+      "start_line": 321,
+      "end_line": 368,
+      "score": 55.738,
+      "snippet": "      - `top-(budget_tokens - sink_tokens) / kv_block` dynamic far-field blocks chosen by `KlmIndexMap`!\n    For `32K` / `64K`, this drops far-field KV reads by **6\u00d7\u201313\u00d7**!\n    \"\"\"\n    m = klm_lm.model\n    mod = sys.modules[m.__class__.__module__]\n    cfg, eps = m.cfg, m.cfg.rms_norm_eps\n    by_len: dict[int, list[dict[str, Any]]] = collections.defaultdict(list)\n    n_dyn_blocks = max(1, (budget_tokens - sink_tokens) // kv_block)\n\n    for it in niah_items:\n        ids = _to_long_1d(it[\"ids\"], device)\n        p_len = int(it[\"prompt_len\"])\n        B, T = ids.shape\n        starts, _, pos = mod.segments(ids, cfg.eos_token_id, None, None)\n        positions = torch.arange(T, device=device)\n        lags = torch.arange(mod.CONV - 1, -1, -1, device=device)\n        taps_valid = (pos[..., None] >= lags).to(m.embed.weight.dtype)\n\n        pos_ratio = (positions.float() + 1.0) / 2048.0\n        q_log_scale = (1.0 + log_scale_alpha * torch.log(pos_ratio.clamp(min=1.0))).view(1, 1, T, 1)\n\n        from klm_longctx_core import FrugalAttnResSources\n        queries = (m.attn_res_query * m.attn_res_norm).float()\n        sources = FrugalAttnResSources(m.embed(ids), eps, use_checkpoint=False)\n        if T <= 32768:\n            mem_out = m.memory(ids, None, cfg.eos_token_id)\n        else:\n            mem_chunks = []\n            for s in range(0, T, 32768):\n                e = min(s + 32768, T)\n                hist = ids[:, s - 2 : s] if s >= 2 else (ids[:, :s] if s > 0 else None)\n                mem_chunks.append(m.memory(ids[:, s:e], hist, cfg.eos_token_id))\n            mem_out = torch.cat(mem"
+    }
+  },
+  "dlsa_bench_stdout": "=== klm-vm GPU D-LSA Sparse Routing & SessionHintBoltOn Benchmark (4K -> 256K) ===\n[Init] weights=399 MiB | cache(256K+centroids)=1574 MiB | merged_lora=true | hint=true | dlsa=true\n[GPU SessionHintBoltOn] miss_parity_max_diff=0.00e0 (MUST be 0.00e+00!) | active_hit_max_delta=1.8914\n[GPU D-LSA Centroids] built 16,384 blocks x 6 GQA layers (256K ctx!) in 9.47 ms\n\n  Context  | Dense ms/tok (tok/s)  | D-LSA@4K ms/tok (tok/s) | D-LSA@2K ms/tok (tok/s) | Speedup@2K\n  ---------|-----------------------|-------------------------|-------------------------|-----------\n       4K  |   4.00 ms (249.8 t/s) |   3.67 ms (272.8 t/s)   |   3.56 ms (281.2 t/s)   |  1.13x\n      32K  |  13.21 ms ( 75.7 t/s) |   4.40 ms (227.2 t/s)   |   4.02 ms (248.8 t/s)   |  3.29x\n      64K  |  26.41 ms ( 37.9 t/s) |   5.25 ms (190.5 t/s)   |   4.20 ms (237.9 t/s)   |  6.28x\n     128K  |  54.57 ms ( 18.3 t/s) |   7.10 ms (140.8 t/s)   |   5.62 ms (177.8 t/s)   |  9.70x\n     256K  | 128.05 ms (  7.8 t/s) |   7.31 ms (136.8 t/s)   |   5.82 ms (171.8 t/s)   | 22.01x\n",
+  "v14_think_wasm_eval_nohint_triad": {
+    "tag": "v15.1_nohint_triad",
+    "suite": "v14_think_wasm_eval.jsonl",
+    "n": 60,
+    "exact": 35,
+    "exact_pct": 58.3,
+    "used_think_n": 35,
+    "used_think_pct": 58.3,
+    "mean_think_tokens": 42.5,
+    "policy_active_n": 0,
+    "rewinds_total": 0,
+    "routes": {
+      "vm_wasm": 50,
+      "RAW": 4,
+      "DISPATCH_FAIL": 6
+    },
+    "by_family": {
+      "V14_BIT_POPCNT": "17/20 (85.0%)",
+      "V14_TRANS_EXP": "4/4 (100.0%)",
+      "V14_TRANS_LOG": "5/7 (71.4%)",
+      "V14_TRANS_POW": "3/9 (33.3%)",
+      "V14_TRANS_TRIG": "6/20 (30.0%)"
+    },
+    "mean_ms": 1513.2,
+    "elapsed_s": 90.8
+  }
+}

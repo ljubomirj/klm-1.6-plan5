@@ -5,9 +5,10 @@
 | Piece | Where |
 |---|---|
 | base model | [`MinimaLabs/KLM-1.6`](https://huggingface.co/MinimaLabs/KLM-1.6) (99M, Apache-2.0) |
-| adapter | `lora/lora_plan5_v14_8k.safetensors` (this repo, 29 MB) |
+| adapter | `lora/lora_plan5_v15_1_overnight.safetensors` (this repo, 30 MB) |
 | engine | `bin/klm-vm-linux-x86_64` (this repo) or build from source |
 | calibration sidecars | `triad_cal.safetensors`, `humility_probe_530k.safetensors`, `engram_nk_v8.safetensors`, `mip_clusters.safetensors` |
+| v15.1 bolt-ons | `session_ngram_hint_v15_1.safetensors`, `mtp_bolton_v15_1.safetensors`, `dlsa_router_v15_1.safetensors` |
 
 CPU works everywhere; the numbers in [`04-benchmarks.md`](04-benchmarks.md) were taken
 on an RX 7900 XTX (gfx1100, ROCm 7.x) in fp16.
@@ -16,16 +17,18 @@ on an RX 7900 XTX (gfx1100, ROCm 7.x) in fp16.
 
 ```bash
 ./bin/klm-vm-linux-x86_64 serve --device gpu --port 8089 \
-  --model models/KLM-1.6/model.safetensors --model-name klm-1.6-plan5-v14 \
+  --model models/KLM-1.6/model.safetensors --model-name klm-1.6-plan5-v15.1 \
   --tokenizer tokenizer.json \
-  --adapter lora/lora_plan5_v14_8k.safetensors \
+  --adapter lora/lora_plan5_v15_1_overnight.safetensors \
+  --hint session_ngram_hint_v15_1.safetensors \
+  --dlsa dlsa_router_v15_1.safetensors --dlsa-budget 2048 \
+  --rope abf1e7 --self-spec --spec-k 3 \
   --triad triad_cal.safetensors \
   --engram-nk engram_nk_v8.safetensors \
   --humility-probe humility_probe_530k.safetensors \
   --humility-thr 0.35 --local-rewinds 4 --pprod-min 0.70 --idk-thr 0.50 \
   --quad-profile v8 --q4-thr 1.50 --mip-state mip_clusters.safetensors \
-  --max-ctx 8192 --rope yarn --policy policies/think_split_policy.wasm \
-  --think-temp 0.85 --exec-temp 0.0 --select-n 1 \
+  --max-ctx 131072 --select-n 1 \
   --big-url http://127.0.0.1:8081/v1/chat/completions   # optional
 ```
 
