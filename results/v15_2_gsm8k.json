@@ -1,0 +1,22 @@
+{
+  "tag": "v15.2_unified",
+  "suite": "dirb_gsm8k_eval.jsonl",
+  "n": 100,
+  "exact": 19,
+  "exact_pct": 19.0,
+  "used_think_n": 3,
+  "used_think_pct": 3.0,
+  "mean_think_tokens": 55.7,
+  "policy_active_n": 0,
+  "rewinds_total": 0,
+  "routes": {
+    "vm_eqn": 75,
+    "vm_wasm": 20,
+    "DISPATCH_FAIL": 5
+  },
+  "by_family": {
+    "gsm8k_official_test": "19/100 (19.0%)"
+  },
+  "mean_ms": 551.3,
+  "elapsed_s": 55.1
+}

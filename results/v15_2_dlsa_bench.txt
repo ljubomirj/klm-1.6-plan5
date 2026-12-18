@@ -1,0 +1,12 @@
+=== klm-vm GPU D-LSA Sparse Routing & SessionHintBoltOn Benchmark (4K -> 256K) ===
+[Init] weights=399 MiB | cache(256K+centroids)=1574 MiB | merged_lora=true | hint=true | dlsa=true
+[GPU SessionHintBoltOn] miss_parity_max_diff=0.00e0 (MUST be 0.00e+00!) | active_hit_max_delta=7.1817
+[GPU D-LSA Centroids] built 16,384 blocks x 6 GQA layers (256K ctx!) in 9.49 ms
+
+  Context  | Dense ms/tok (tok/s)  | D-LSA@4K ms/tok (tok/s) | D-LSA@2K ms/tok (tok/s) | Speedup@2K
+  ---------|-----------------------|-------------------------|-------------------------|-----------
+       4K  |   3.52 ms (284.5 t/s) |   3.62 ms (276.6 t/s)   |   3.52 ms (284.3 t/s)   |  1.00x
+      32K  |  12.91 ms ( 77.5 t/s) |   4.35 ms (230.0 t/s)   |   3.53 ms (283.6 t/s)   |  3.66x
+      64K  |  26.05 ms ( 38.4 t/s) |   5.15 ms (194.2 t/s)   |   4.15 ms (241.2 t/s)   |  6.28x
+     128K  |  54.71 ms ( 18.3 t/s) |   7.08 ms (141.2 t/s)   |   5.60 ms (178.6 t/s)   |  9.77x
+     256K  | 127.16 ms (  7.9 t/s) |   7.27 ms (137.6 t/s)   |   5.80 ms (172.5 t/s)   | 21.93x

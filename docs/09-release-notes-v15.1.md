@@ -85,8 +85,16 @@ most of the gain landed in the adapter itself):
 Think behaviour carried over unchanged: 50% of `v14_think_wasm_eval` prompts used `<VM_THINK>`
 (mean 38.9 think tokens), and the identical 58.3% without `--hint`/`--self-spec` + triad
 (`results/v14_eval_nohint_triad.json`) shows the dip is in the adapter, not the serving config.
-The suite that was not re-run for v15.1 — `v13_wasm_eval`, IFBench-300, BFCL v4, MATH-500 — has
-no v15.1 numbers; none are claimed here.
+The suites the original v15.1 report did not run were filled in afterwards on the same
+checkout and serve config (raw summaries in `results/`):
+
+| Suite | v14 | v15.1 |
+|---|---:|---:|
+| `v13_wasm_eval` (120 unseen ISA v7) | 96.7% | 91.7% (110/120) |
+| IFBench-300 (loose / strict) | 12.3% | 19.0% / 14.7% |
+| BFCL v4 `multiple` (200, official AST) | 7.0% | 0.0% (0 calls emitted) |
+| BFCL v4 `irrelevance` (240) | 83.8% | 100% (degenerate: no calls to be irrelevant with) |
+| MATH-500 (single sample; v14 was n=16 majority) | 4.0% | 1.8% |
 
 ## Engine
 
@@ -100,12 +108,15 @@ v14 ship unchanged and remain loadable via `--policy`; the live eval above ran p
 
 1. **Transcendental regression.** `V14_TRANS_POW` (464 rows) + `V14_TRANS_TRIG` (434 rows) were
    only 0.34% of the 81.34M-token corpus: pow 77.8% → 33.3%, trig 40% → 30.0% on
-   `v14_think_wasm_eval` (popcnt held at 85%, exp at 100%). Recorded fix, not yet run: a
-   ~5-minute lr=2e-5 micro-polish upsampling `V14_TRANS_*`/`V14_BIT_*`/PRINCIPAL 20×, mixed
-   50/50 with v15.1 SWE+NIAH rows.
-2. **Small-n long-context claims.** NIAH is n=4–6 per length; treat "100% at 128K" as a smoke
+   `v14_think_wasm_eval` (popcnt held at 85%, exp at 100%). The recorded ~5-minute lr=2e-5
+   micro-polish upsampling `V14_TRANS_*`/`V14_BIT_*`/PRINCIPAL 20× was tried on 2026-12-14 in
+   two variants and both were worse (48.3% and 38.3%); the families it trained on did not
+   improve either. NO-GO — see `plan5` note `klm-plan5-v15.1.1-polish-nogo-2026-12-14.md`.
+2. **No native tool calls in the BFCL harness.** v15.1 emitted 0/200 calls in `multiple`, so the
+   100% `irrelevance` score is degenerate rather than an improvement over v14's 83.8%.
+3. **Small-n long-context claims.** NIAH is n=4–6 per length; treat "100% at 128K" as a smoke
    signal that the ABF scaling + D-LSA path holds together, not a measured capability.
-3. **256K is bench/offload territory.** Native training stops at 128K; the 256K numbers are the
+4. **256K is bench/offload territory.** Native training stops at 128K; the 256K numbers are the
    D-LSA routing bench and the CPU-offload probe.
-4. **Chat guard slipped slightly** (bogus math/WASM 3.3% → 5.0% on the 60-prompt chat suite) —
+5. **Chat guard slipped slightly** (bogus math/WASM 3.3% → 5.0% on the 60-prompt chat suite) —
    the price of an edit-specialised mix with less chat replay than v14.

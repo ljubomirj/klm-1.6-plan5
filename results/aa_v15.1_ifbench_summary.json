@@ -1,0 +1,56 @@
+{
+  "label": "v15.1",
+  "model": "klm-cli-v11",
+  "base_url": "http://127.0.0.1:8099",
+  "n_prompts": 300,
+  "errors": 0,
+  "max_tokens": 384,
+  "temperature": 0.0,
+  "strict_accuracy": 0.14666666666666667,
+  "loose_accuracy": 0.19,
+  "finished_at_limit": 38,
+  "response_style": {
+    "prose": 295,
+    "```bash": 2,
+    "<VM_BIG>": 2,
+    "<VM_SH>": 1
+  },
+  "families": {
+    "count": {
+      "loose": 7,
+      "n": 53,
+      "accuracy": 0.1320754716981132
+    },
+    "custom": {
+      "loose": 0,
+      "n": 11,
+      "accuracy": 0.0
+    },
+    "format": {
+      "loose": 20,
+      "n": 91,
+      "accuracy": 0.21978021978021978
+    },
+    "ratio": {
+      "loose": 11,
+      "n": 34,
+      "accuracy": 0.3235294117647059
+    },
+    "repeat": {
+      "loose": 0,
+      "n": 9,
+      "accuracy": 0.0
+    },
+    "sentence": {
+      "loose": 6,
+      "n": 22,
+      "accuracy": 0.2727272727272727
+    },
+    "words": {
+      "loose": 13,
+      "n": 80,
+      "accuracy": 0.1625
+    }
+  },
+  "generated_at": "2026-12-14T01:41:30Z"
+}

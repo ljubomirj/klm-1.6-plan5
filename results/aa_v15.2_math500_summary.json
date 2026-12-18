@@ -1,0 +1,37 @@
+{
+  "label": "v15.2",
+  "n": 500,
+  "score": 0.048,
+  "generated_at": "2026-12-18T09:22:21Z",
+  "by_subject": {
+    "Algebra": {
+      "correct": 6,
+      "n": 124
+    },
+    "Counting & Probability": {
+      "correct": 1,
+      "n": 38
+    },
+    "Geometry": {
+      "correct": 2,
+      "n": 41
+    },
+    "Intermediate Algebra": {
+      "correct": 2,
+      "n": 97
+    },
+    "Number Theory": {
+      "correct": 4,
+      "n": 62
+    },
+    "Prealgebra": {
+      "correct": 6,
+      "n": 82
+    },
+    "Precalculus": {
+      "correct": 3,
+      "n": 56
+    }
+  },
+  "max_tokens": 512
+}

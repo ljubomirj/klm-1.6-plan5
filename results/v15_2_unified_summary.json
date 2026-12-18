@@ -1,0 +1,66 @@
+{
+  "train_s": 231.9,
+  "minutes": 3.87,
+  "total_tokens": 774261,
+  "opt_steps": 32,
+  "lr": 3e-05,
+  "mean_ce": 0.2018,
+  "mix": {
+    "v14_polish_tokens_target": 380000,
+    "swe_niah_tokens_target": 380000,
+    "v14_family_row_counts": {
+      "V14_TRANS": 1421,
+      "V13_WASM_ARITH": 1000,
+      "V14_TYPED_FUNC": 3200,
+      "ORCH_PRINC": 960,
+      "V14_BIT": 586,
+      "PRINCIPAL": 1152
+    }
+  },
+  "post_edit_dev": {
+    "edit_bpb": 0.3196,
+    "tool_bpb": 0.352,
+    "asst_bpb": 0.481,
+    "edit_top1_pct": 89.21,
+    "tool_top1_pct": 88.5,
+    "asst_top1_pct": 82.39,
+    "by_source": {
+      "dev_ost_edit": {
+        "edit_bpb": 0.3722,
+        "edit_top1_pct": 87.77
+      },
+      "dev_scale_edit": {
+        "edit_bpb": 0.2864,
+        "edit_top1_pct": 90.12
+      }
+    }
+  },
+  "post_niah_dev": {
+    "8K": {
+      "n": 6,
+      "exact_val_pct": 100.0,
+      "tok_acc_pct": 100.0,
+      "mean_nll": 0.0
+    },
+    "32K": {
+      "n": 6,
+      "exact_val_pct": 100.0,
+      "tok_acc_pct": 100.0,
+      "mean_nll": 0.0
+    },
+    "64K": {
+      "n": 4,
+      "exact_val_pct": 100.0,
+      "tok_acc_pct": 100.0,
+      "mean_nll": 0.0
+    },
+    "128K": {
+      "n": 4,
+      "exact_val_pct": 100.0,
+      "tok_acc_pct": 99.0,
+      "mean_nll": 0.018
+    }
+  },
+  "stock_off_max_diff": 0.0,
+  "artifact": "artifacts/2026-12-18-klm-plan5-v15-2-unified/lora_plan5_v15_2_unified.safetensors"
+}

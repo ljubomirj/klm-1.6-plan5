@@ -1,0 +1,25 @@
+{
+  "tag": "v15.2_unified",
+  "suite": "v5_algebra_eval.jsonl",
+  "n": 100,
+  "exact": 92,
+  "exact_pct": 92.0,
+  "used_think_n": 0,
+  "used_think_pct": 0.0,
+  "mean_think_tokens": 0.0,
+  "policy_active_n": 0,
+  "rewinds_total": 0,
+  "routes": {
+    "vm_eqn": 93,
+    "DISPATCH_FAIL": 7
+  },
+  "by_family": {
+    "algebra_inverse_lin": "21/21 (100.0%)",
+    "algebra_ratio_sum": "16/21 (76.2%)",
+    "algebra_rev_pct": "27/27 (100.0%)",
+    "algebra_sum_diff": "10/11 (90.9%)",
+    "algebra_two_item_lin": "18/20 (90.0%)"
+  },
+  "mean_ms": 297.5,
+  "elapsed_s": 29.8
+}

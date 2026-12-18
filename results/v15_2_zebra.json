@@ -1,0 +1,22 @@
+{
+  "tag": "v15.2_unified",
+  "suite": "v4_zebra_eval.jsonl",
+  "n": 61,
+  "exact": 45,
+  "exact_pct": 73.8,
+  "used_think_n": 0,
+  "used_think_pct": 0.0,
+  "mean_think_tokens": 0.0,
+  "policy_active_n": 0,
+  "rewinds_total": 0,
+  "routes": {
+    "DISPATCH_FAIL": 15,
+    "vm_csp": 46
+  },
+  "by_family": {
+    "zebra_csp_h2": "30/35 (85.7%)",
+    "zebra_csp_h3": "15/26 (57.7%)"
+  },
+  "mean_ms": 983.3,
+  "elapsed_s": 60.0
+}
